@@ -8,7 +8,7 @@ body:
 
         If someone has already posted your idea, upvote it with the arrow on the first post instead of starting a new one. Votes on one post are how I see what people want most. A comment that says only "+1" does not count as a vote.
 
-        This category is for Android TV apps. For a phone app or patch, use the [phone patch source's discussions](https://github.com/semicoloncolonel/mobile-enhancement-patches/discussions/categories/ideas). To report a problem with a patch that already exists, [open an issue](https://github.com/semicoloncolonel/tv-stream-patches/issues/new/choose) instead.
+        This category is for Android TV apps. For a phone app or patch, use the [phone patch source's discussions](https://github.com/semicoloncolonel/mobile-enhancement-patches/discussions). To report a problem with a patch that already exists, [open an issue](https://github.com/semicoloncolonel/tv-stream-patches/issues/new/choose) instead.
   - type: checkboxes
     id: before
     attributes:
@@ -27,7 +27,6 @@ body:
       options:
         - A new app
         - A new patch for an app that is already supported
-        - Support for another version of a supported app
         - Support for the Android TV build of a supported app
         - Something else
     validations:
