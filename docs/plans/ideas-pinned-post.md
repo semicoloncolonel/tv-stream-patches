@@ -1,6 +1,6 @@
 # Read this first: how ideas work
 
-This category is where you can suggest Android TV apps and patches, and vote on what other people have suggested. Phone ideas go to the [phone patch source's discussions](https://github.com/semicoloncolonel/mobile-enhancement-patches/discussions/categories/ideas).
+This category is where you can suggest Android TV apps and patches, and vote on what other people have suggested. Phone ideas go to the [phone patch source's discussions](https://github.com/semicoloncolonel/mobile-enhancement-patches/discussions).
 
 ## How to suggest and vote
 
