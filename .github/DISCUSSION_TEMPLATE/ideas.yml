@@ -27,7 +27,6 @@ body:
       options:
         - A new app
         - A new patch for an app that is already supported
-        - Support for another version of a supported app
         - Support for the Android TV build of a supported app
         - Something else
     validations:
