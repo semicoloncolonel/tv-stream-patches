@@ -1,3 +1,10 @@
+# [1.3.0-dev.20](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.3.0-dev.19...v1.3.0-dev.20) (2026-12-13)
+
+
+### Features
+
+* Offer Hide device identifiers for every app ([4a2a9a5](https://github.com/semicoloncolonel/tv-stream-patches/commit/4a2a9a5ff66bfd34eb67feb051971925b918b221))
+
 # [1.3.0-dev.19](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.3.0-dev.18...v1.3.0-dev.19) (2026-12-12)
 
 
