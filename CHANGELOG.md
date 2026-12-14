@@ -1,3 +1,11 @@
+# [1.3.0-dev.21](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.3.0-dev.20...v1.3.0-dev.21) (2026-12-14)
+
+
+### Bug Fixes
+
+* **Plex:** Offer 2026.24.0 only on Android 12L and later ([9927fdf](https://github.com/semicoloncolonel/tv-stream-patches/commit/9927fdfc13798ca0fbd9516178f4a899174d35b4))
+* **Plex:** Read Hermes bytecode version 99 ([bf77beb](https://github.com/semicoloncolonel/tv-stream-patches/commit/bf77beb6e919e277f60018ec9302b7ee9a04af9f))
+
 # [1.3.0-dev.20](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.3.0-dev.19...v1.3.0-dev.20) (2026-12-13)
 
 
