@@ -1,3 +1,10 @@
+# [1.3.0-dev.22](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.3.0-dev.21...v1.3.0-dev.22) (2026-12-14)
+
+
+### Bug Fixes
+
+* **Fox Local:** Support Fox Local (Android TV) 2.19.3 in Opt out of data sale & sharing ([10eb177](https://github.com/semicoloncolonel/tv-stream-patches/commit/10eb1778bfc2b343f1f55eab2e3dbaf446e911a3))
+
 # [1.3.0-dev.21](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.3.0-dev.20...v1.3.0-dev.21) (2026-12-14)
 
 
