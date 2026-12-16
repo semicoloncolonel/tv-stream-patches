@@ -1,3 +1,10 @@
+# [1.3.0-dev.23](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.3.0-dev.22...v1.3.0-dev.23) (2026-12-16)
+
+
+### Bug Fixes
+
+* testing CNN (Android TV) 26.11.0, Fox One (Android TV) 1.23.0, NFL (Android TV) 18.30.0 ([cdb9706](https://github.com/semicoloncolonel/tv-stream-patches/commit/cdb9706d7f8c325e0108a5197f08a9b97806f607))
+
 # [1.3.0-dev.22](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.3.0-dev.21...v1.3.0-dev.22) (2026-12-14)
 
 
