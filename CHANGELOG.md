@@ -1,3 +1,10 @@
+# [1.3.0-dev.24](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.3.0-dev.23...v1.3.0-dev.24) (2026-12-17)
+
+
+### Bug Fixes
+
+* testing YouTube TV (Android TV) 8.07.301 ([d7b0c98](https://github.com/semicoloncolonel/tv-stream-patches/commit/d7b0c98e84c240a6a99ee2bf117b22d1e7db53e5))
+
 # [1.3.0-dev.23](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.3.0-dev.22...v1.3.0-dev.23) (2026-12-16)
 
 
