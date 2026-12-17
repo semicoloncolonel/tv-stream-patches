@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.3.0-dev.24",
+  "version": "1.3.0-dev.25",
   "patches": [
     {
       "name": "Allow screenshots",
@@ -205,6 +205,18 @@
                 "ARMEABI_V7A": 2648009,
                 "X86_64": 2648009,
                 "X86": 2648009
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "26.49.8",
+              "versionCodes": {
+                "ARM64_V8A": 2649008,
+                "ARMEABI_V7A": 2649008,
+                "X86_64": 2649008,
+                "X86": 2649008
               },
               "isExperimental": true,
               "minSdk": null,
@@ -902,6 +914,18 @@
               "isExperimental": true,
               "minSdk": null,
               "description": null
+            },
+            {
+              "version": "26.49.8",
+              "versionCodes": {
+                "ARM64_V8A": 2649008,
+                "ARMEABI_V7A": 2649008,
+                "X86_64": 2649008,
+                "X86": 2649008
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
             }
           ]
         }
@@ -1052,6 +1076,18 @@
                 "ARMEABI_V7A": 6164020,
                 "X86_64": 6164020,
                 "X86": 6164020
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "1.6.0.20261209170255",
+              "versionCodes": {
+                "ARM64_V8A": 6165020,
+                "ARMEABI_V7A": 6165020,
+                "X86_64": 6165020,
+                "X86": 6165020
               },
               "isExperimental": true,
               "minSdk": null,
@@ -1500,6 +1536,18 @@
                 "X86": 9516
               },
               "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "6.12.4",
+              "versionCodes": {
+                "ARM64_V8A": 9518,
+                "ARMEABI_V7A": 9518,
+                "X86_64": 9518,
+                "X86": 9518
+              },
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             },
@@ -2185,6 +2233,18 @@
               "description": null
             },
             {
+              "version": "6.12.4",
+              "versionCodes": {
+                "ARM64_V8A": 9518,
+                "ARMEABI_V7A": 9518,
+                "X86_64": 9518,
+                "X86": 9518
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
               "version": "6.12.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -2341,6 +2401,18 @@
               "description": null
             },
             {
+              "version": "1.6.0.20261209170255",
+              "versionCodes": {
+                "ARM64_V8A": 6165020,
+                "ARMEABI_V7A": 6165020,
+                "X86_64": 6165020,
+                "X86": 6165020
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
               "version": "1.1.0.20261026155843",
               "versionCodes": null,
               "isExperimental": false,
@@ -2406,6 +2478,18 @@
                 "ARMEABI_V7A": 2648009,
                 "X86_64": 2648009,
                 "X86": 2648009
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "26.49.8",
+              "versionCodes": {
+                "ARM64_V8A": 2649008,
+                "ARMEABI_V7A": 2649008,
+                "X86_64": 2649008,
+                "X86": 2649008
               },
               "isExperimental": true,
               "minSdk": null,
@@ -3241,6 +3325,18 @@
               "isExperimental": true,
               "minSdk": null,
               "description": null
+            },
+            {
+              "version": "26.49.8",
+              "versionCodes": {
+                "ARM64_V8A": 2649008,
+                "ARMEABI_V7A": 2649008,
+                "X86_64": 2649008,
+                "X86": 2649008
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
             }
           ]
         }
@@ -3911,6 +4007,18 @@
               "description": null
             },
             {
+              "version": "6.12.4",
+              "versionCodes": {
+                "ARM64_V8A": 9518,
+                "ARMEABI_V7A": 9518,
+                "X86_64": 9518,
+                "X86": 9518
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
               "version": "6.12.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -4026,6 +4134,18 @@
                 "ARMEABI_V7A": 2648009,
                 "X86_64": 2648009,
                 "X86": 2648009
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "26.49.8",
+              "versionCodes": {
+                "ARM64_V8A": 2649008,
+                "ARMEABI_V7A": 2649008,
+                "X86_64": 2649008,
+                "X86": 2649008
               },
               "isExperimental": true,
               "minSdk": null,
@@ -4157,6 +4277,18 @@
                 "ARMEABI_V7A": 6164020,
                 "X86_64": 6164020,
                 "X86": 6164020
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "1.6.0.20261209170255",
+              "versionCodes": {
+                "ARM64_V8A": 6165020,
+                "ARMEABI_V7A": 6165020,
+                "X86_64": 6165020,
+                "X86": 6165020
               },
               "isExperimental": true,
               "minSdk": null,
@@ -4380,6 +4512,18 @@
               "isExperimental": true,
               "minSdk": null,
               "description": null
+            },
+            {
+              "version": "26.49.8",
+              "versionCodes": {
+                "ARM64_V8A": 2649008,
+                "ARMEABI_V7A": 2649008,
+                "X86_64": 2649008,
+                "X86": 2649008
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
             }
           ]
         }
@@ -4449,6 +4593,18 @@
                 "ARMEABI_V7A": 2648009,
                 "X86_64": 2648009,
                 "X86": 2648009
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "26.49.8",
+              "versionCodes": {
+                "ARM64_V8A": 2649008,
+                "ARMEABI_V7A": 2649008,
+                "X86_64": 2649008,
+                "X86": 2649008
               },
               "isExperimental": true,
               "minSdk": null,
@@ -4702,6 +4858,18 @@
                 "ARMEABI_V7A": 2648009,
                 "X86_64": 2648009,
                 "X86": 2648009
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "26.49.8",
+              "versionCodes": {
+                "ARM64_V8A": 2649008,
+                "ARMEABI_V7A": 2649008,
+                "X86_64": 2649008,
+                "X86": 2649008
               },
               "isExperimental": true,
               "minSdk": null,
@@ -5237,6 +5405,18 @@
                 "ARMEABI_V7A": 6164020,
                 "X86_64": 6164020,
                 "X86": 6164020
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "1.6.0.20261209170255",
+              "versionCodes": {
+                "ARM64_V8A": 6165020,
+                "ARMEABI_V7A": 6165020,
+                "X86_64": 6165020,
+                "X86": 6165020
               },
               "isExperimental": true,
               "minSdk": null,
@@ -5872,6 +6052,18 @@
                 "ARMEABI_V7A": 6164020,
                 "X86_64": 6164020,
                 "X86": 6164020
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "1.6.0.20261209170255",
+              "versionCodes": {
+                "ARM64_V8A": 6165020,
+                "ARMEABI_V7A": 6165020,
+                "X86_64": 6165020,
+                "X86": 6165020
               },
               "isExperimental": true,
               "minSdk": null,
@@ -6746,6 +6938,18 @@
               "description": null
             },
             {
+              "version": "6.12.4",
+              "versionCodes": {
+                "ARM64_V8A": 9518,
+                "ARMEABI_V7A": 9518,
+                "X86_64": 9518,
+                "X86": 9518
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
               "version": "6.12.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -6883,6 +7087,18 @@
                 "ARMEABI_V7A": 2648009,
                 "X86_64": 2648009,
                 "X86": 2648009
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "26.49.8",
+              "versionCodes": {
+                "ARM64_V8A": 2649008,
+                "ARMEABI_V7A": 2649008,
+                "X86_64": 2649008,
+                "X86": 2649008
               },
               "isExperimental": true,
               "minSdk": null,
