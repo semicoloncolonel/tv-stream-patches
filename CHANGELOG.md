@@ -1,3 +1,10 @@
+# [1.3.0-dev.26](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.3.0-dev.25...v1.3.0-dev.26) (2026-12-18)
+
+
+### Bug Fixes
+
+* testing Disney+ (Android TV) 26.23.1+rc1-2026.12.17 ([ae42fe7](https://github.com/semicoloncolonel/tv-stream-patches/commit/ae42fe719b3abaa330505620070ceea84bc46bcd))
+
 # [1.3.0-dev.25](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.3.0-dev.24...v1.3.0-dev.25) (2026-12-17)
 
 
