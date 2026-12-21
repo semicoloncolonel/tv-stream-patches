@@ -1,3 +1,10 @@
+# [1.3.0-dev.28](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.3.0-dev.27...v1.3.0-dev.28) (2026-12-21)
+
+
+### Bug Fixes
+
+* testing PBS (Android TV) 5.28.0 ([2871cfb](https://github.com/semicoloncolonel/tv-stream-patches/commit/2871cfb21e5c92c821914de43a984190e012044f))
+
 # [1.3.0-dev.27](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.3.0-dev.26...v1.3.0-dev.27) (2026-12-19)
 
 
