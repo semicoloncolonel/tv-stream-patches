@@ -1,3 +1,10 @@
+# [1.3.0-dev.30](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.3.0-dev.29...v1.3.0-dev.30) (2026-12-22)
+
+
+### Bug Fixes
+
+* testing MGM+ (Android TV) 244.0.2026244001 ([1635597](https://github.com/semicoloncolonel/tv-stream-patches/commit/16355970cb32f75ab410eddded8414e85c6eada1))
+
 # [1.3.0-dev.29](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.3.0-dev.28...v1.3.0-dev.29) (2026-12-22)
 
 
