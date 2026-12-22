@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.3.0-dev.29",
+  "version": "1.3.0-dev.30",
   "patches": [
     {
       "name": "Allow screenshots",
@@ -307,7 +307,7 @@
       "name": "Block analytics & tracking",
       "description": "Reduces Apple's usage metrics and stops playback reports. The app also stops downloading updates to its screens between app updates.",
       "default": false,
-      "category": null,
+      "category": "Privacy",
       "compatiblePackages": [
         {
           "packageName": "com.apple.atve.androidtv.appletv",
@@ -451,7 +451,7 @@
       "name": "Block analytics & tracking",
       "description": "Stops the app's analytics, ad measurement, and marketing services.",
       "default": false,
-      "category": null,
+      "category": "Privacy",
       "compatiblePackages": [
         {
           "packageName": "com.disney.disneyplus",
@@ -514,7 +514,7 @@
       "name": "Block analytics & tracking",
       "description": "Stops the app's analytics, ad measurement, and marketing services.",
       "default": false,
-      "category": null,
+      "category": "Privacy",
       "compatiblePackages": [
         {
           "packageName": "com.espn.score_center",
@@ -697,7 +697,7 @@
       "name": "Block analytics & tracking",
       "description": "Stops the app's analytics, ad measurement, and marketing services.",
       "default": false,
-      "category": null,
+      "category": "Privacy",
       "compatiblePackages": [
         {
           "packageName": "com.fox.foxone",
@@ -760,7 +760,7 @@
       "name": "Block analytics & tracking",
       "description": "Stops the app's analytics, ad measurement, and marketing services.",
       "default": false,
-      "category": null,
+      "category": "Privacy",
       "compatiblePackages": [
         {
           "packageName": "com.wbd.hbomax",
@@ -965,6 +965,18 @@
               "isExperimental": false,
               "minSdk": null,
               "description": null
+            },
+            {
+              "version": "244.0.2026244001",
+              "versionCodes": {
+                "ARM64_V8A": 2026244001,
+                "ARMEABI_V7A": 2026244001,
+                "X86_64": 2026244001,
+                "X86": 2026244001
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
             }
           ]
         }
@@ -1046,7 +1058,7 @@
       "name": "Block analytics & tracking",
       "description": "Stops the app's analytics, ad measurement, and marketing services.",
       "default": false,
-      "category": null,
+      "category": "Privacy",
       "compatiblePackages": [
         {
           "packageName": "com.nbaimd.gametime.nba2011",
@@ -1199,7 +1211,7 @@
       "name": "Block analytics & tracking",
       "description": "Stops the apps' analytics, attribution, and audience-measurement services.",
       "default": false,
-      "category": null,
+      "category": "Privacy",
       "compatiblePackages": [
         {
           "packageName": "com.nexstar.newsnation",
@@ -1243,7 +1255,7 @@
       "name": "Block analytics & tracking",
       "description": "Stops the app's analytics, ad measurement, and marketing services.",
       "default": false,
-      "category": null,
+      "category": "Privacy",
       "compatiblePackages": [
         {
           "packageName": "com.gotv.nflgamecenter.us.lite",
@@ -1306,7 +1318,7 @@
       "name": "Block analytics & tracking",
       "description": "Stops the app's analytics, ad measurement, and marketing services.",
       "default": false,
-      "category": null,
+      "category": "Privacy",
       "compatiblePackages": [
         {
           "packageName": "com.pbs.video",
@@ -1345,7 +1357,7 @@
       "name": "Block analytics & tracking",
       "description": "Stops the app's analytics, ad measurement, and marketing services.",
       "default": false,
-      "category": null,
+      "category": "Privacy",
       "compatiblePackages": [
         {
           "packageName": "com.peacocktv.peacockandroid",
@@ -1384,7 +1396,7 @@
       "name": "Block analytics & tracking",
       "description": "Stops the app's analytics, ad measurement, and marketing services.",
       "default": false,
-      "category": null,
+      "category": "Privacy",
       "compatiblePackages": [
         {
           "packageName": "com.plexapp.android",
@@ -1425,7 +1437,7 @@
       "name": "Block analytics & tracking",
       "description": "Stops the app's analytics, ad measurement, and marketing services.",
       "default": false,
-      "category": null,
+      "category": "Privacy",
       "compatiblePackages": [
         {
           "packageName": "tv.pluto.android",
@@ -1528,7 +1540,7 @@
       "name": "Block analytics & tracking",
       "description": "Stops the app's analytics, ad measurement, and marketing services.",
       "default": false,
-      "category": null,
+      "category": "Privacy",
       "compatiblePackages": [
         {
           "packageName": "com.bydeluxe.d3.android.program.starz",
@@ -1750,6 +1762,18 @@
               "version": "241.0.2026241001",
               "versionCodes": null,
               "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "244.0.2026244001",
+              "versionCodes": {
+                "ARM64_V8A": 2026244001,
+                "ARMEABI_V7A": 2026244001,
+                "X86_64": 2026244001,
+                "X86": 2026244001
+              },
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             }
@@ -2188,6 +2212,18 @@
               "version": "241.0.2026241001",
               "versionCodes": null,
               "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "244.0.2026244001",
+              "versionCodes": {
+                "ARM64_V8A": 2026244001,
+                "ARMEABI_V7A": 2026244001,
+                "X86_64": 2026244001,
+                "X86": 2026244001
+              },
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             }
@@ -3998,6 +4034,18 @@
               "version": "241.0.2026241001",
               "versionCodes": null,
               "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "244.0.2026244001",
+              "versionCodes": {
+                "ARM64_V8A": 2026244001,
+                "ARMEABI_V7A": 2026244001,
+                "X86_64": 2026244001,
+                "X86": 2026244001
+              },
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             }
@@ -7058,6 +7106,18 @@
               "version": "241.0.2026241001",
               "versionCodes": null,
               "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "244.0.2026244001",
+              "versionCodes": {
+                "ARM64_V8A": 2026244001,
+                "ARMEABI_V7A": 2026244001,
+                "X86_64": 2026244001,
+                "X86": 2026244001
+              },
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             }
