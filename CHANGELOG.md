@@ -1,3 +1,10 @@
+# [1.3.0-dev.29](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.3.0-dev.28...v1.3.0-dev.29) (2026-12-22)
+
+
+### Bug Fixes
+
+* **Pluto TV:** Support the Amazon Appstore build 17.6.0 for Fire TV ([36ef71d](https://github.com/semicoloncolonel/tv-stream-patches/commit/36ef71d07ee0796173fb3edecac5d9f145b1f1f1)), closes [#108](https://github.com/semicoloncolonel/tv-stream-patches/issues/108)
+
 # [1.3.0-dev.28](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.3.0-dev.27...v1.3.0-dev.28) (2026-12-21)
 
 
