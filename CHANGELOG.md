@@ -1,3 +1,13 @@
+# [1.3.0-dev.31](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.3.0-dev.30...v1.3.0-dev.31) (2026-12-23)
+
+
+### Bug Fixes
+
+* **Apple TV:** Do not skip closing credits as an intro ([8a65616](https://github.com/semicoloncolonel/tv-stream-patches/commit/8a656161817ba30a18dd24cfd2e7fcc53b902a54))
+* **Apple TV:** Skip promos, recaps, and intros in every language ([9bf282e](https://github.com/semicoloncolonel/tv-stream-patches/commit/9bf282ef79d9609fcbb3cf30d1ce85081ae1ee30))
+* **Plex:** Support Plex 2026.23.1 ([d909bf4](https://github.com/semicoloncolonel/tv-stream-patches/commit/d909bf445dcc083999e49156f6d88d24e75b733a))
+* Support ABC News 11.14.0, Tubi 10.50.5001, and AMC+ 2.2.0 ([fe53ab8](https://github.com/semicoloncolonel/tv-stream-patches/commit/fe53ab857eb33eaf25c20b6250589827a034ef17))
+
 # [1.3.0-dev.30](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.3.0-dev.29...v1.3.0-dev.30) (2026-12-22)
 
 
