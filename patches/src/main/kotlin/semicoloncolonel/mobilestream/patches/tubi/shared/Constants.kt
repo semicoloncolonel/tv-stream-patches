@@ -18,6 +18,7 @@ object Constants {
             AppTarget("10.46.5000", versionCode = 1069),
             AppTarget("10.48.5000", versionCode = 1073),
             devTarget("10.49.5000", versionCode = 1077),
+            devTarget("10.50.5001", versionCode = 1081),
         ),
         formFactor = FormFactor.TV,
     )

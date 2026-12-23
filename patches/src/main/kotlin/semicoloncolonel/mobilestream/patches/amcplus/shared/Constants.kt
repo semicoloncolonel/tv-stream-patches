@@ -17,7 +17,10 @@ object Constants {
         description = "The AMC+ Android TV app.",
         apkFileType = ApkFileType.APKM,
         appIconColor = 0x171717,
-        targets = listOf(devTarget("2.1.0", versionCode = 200001206)),
+        targets = listOf(
+            devTarget("2.1.0", versionCode = 200001206),
+            devTarget("2.2.0", versionCode = 200001234),
+        ),
         formFactor = FormFactor.TV,
     )
 }
