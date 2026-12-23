@@ -10,15 +10,10 @@ import semicoloncolonel.mobilestream.patches.tubi.shared.Constants
 // all seven sign-in and sign-up screens call it, so returning before it
 // composes removes it everywhere. The Facebook and Amazon SDKs in the app are
 // not used for sign-in. R8 renames the composable (p39.a in 10.43.1, zh9.a in
-// 10.49.5000), but its test tag literal is stable. 10.49.5000 added a
-// button-style enum parameter after the Boolean, so the match checks only the
-// parameters at each end, which have not changed.
-private val GOOGLE_SIGN_IN_BUTTON_LEADING_PARAMETERS = listOf(
-    "Landroidx/compose/ui/Modifier;",
-    "Lkotlin/jvm/functions/Function1;",
-    "Z",
-)
-
+// 10.49.5000), but its test tag literal is stable. 10.50.5001 moved the
+// drawing into a second composable with its own leading parameters, so the
+// match checks only the test tag and the last parameters, which have not
+// changed.
 private val GOOGLE_SIGN_IN_BUTTON_TRAILING_PARAMETERS = listOf(
     "Lkotlin/jvm/functions/Function0;",
     "Landroidx/compose/runtime/Composer;",
@@ -31,9 +26,7 @@ internal object GoogleSignInButtonFingerprint : Fingerprint(
     strings = listOf("google_sign_in_button"),
     custom = { method, _ ->
         val parameters = method.parameterTypes.map { it.toString() }
-        parameters.size in 7..8 &&
-            parameters.take(3) == GOOGLE_SIGN_IN_BUTTON_LEADING_PARAMETERS &&
-            parameters.takeLast(4) == GOOGLE_SIGN_IN_BUTTON_TRAILING_PARAMETERS
+        parameters.takeLast(4) == GOOGLE_SIGN_IN_BUTTON_TRAILING_PARAMETERS
     },
 )
 
