@@ -162,10 +162,17 @@
     public static boolean reject(java.lang.Object, boolean);
 }
 
-# Prime Video Android TV ad-strip loader — only injected smali calls it.
+# Prime Video Android TV hook loader. Only injected smali calls the load methods, and
+# libpvhook.so finds the native methods by name.
 -keep class semicoloncolonel.mobilestream.extension.primevideotv.PrimeVideoHookLoader {
-    public static void load();
+    public static void loadSkipAds();
+    public static void loadAutoSkip();
+    native <methods>;
 }
+
+# Prime Video (Android TV) — "Auto-skip". Called only from injected smali, and its
+# skipIntros / skipRecaps answers are overwritten by the patch.
+-keep class semicoloncolonel.mobilestream.extension.primevideotv.AutoSkipper { public static *; }
 
 # Fandango at Home — "Mask ads". Called only from injected smali in
 # PlaybackPresenter, PlayerActivity, and NVPlaybackActivity.

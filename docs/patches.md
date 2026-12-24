@@ -6,6 +6,7 @@ Each row is a patch, the Android TV apps it is for, and what it does. Morphe Man
 |-------|------|--------------|
 | Allow screenshots | CNN (off by default) | Lets you take screenshots and screen recordings of the app. |
 | Auto-skip | Apple TV | Presses Skip for you on the parts you choose: Apple's promos for other titles, recaps, and intros. |
+| Auto-skip | Prime Video (off by default) | Skips recaps and intros for you. Choose which in its options. Rewinding into one plays it. |
 | Block ads | JustWatch | Removes the banner, native, full-screen, and video ads. |
 | Block analytics & tracking | Apple TV (off by default) | Reduces Apple's usage metrics and stops playback reports. The app also stops downloading updates to its screens between app updates. |
 | Block analytics & tracking | ABC News (off by default), AMC+ (off by default), CBS News (off by default), Disney+ (off by default), ESPN (off by default), Fandango at Home (off by default), Fox Local (off by default), Fox News (off by default), Fox One (off by default), HBO Max (off by default), JustWatch (off by default), MGM+ (off by default), Movies Anywhere (off by default), NBA (off by default), NFL (off by default), PBS (off by default), Peacock (off by default), Plex (off by default), Pluto TV (off by default), Starz (off by default), Tubi (off by default) | Stops the app's analytics, ad measurement, and marketing services. |

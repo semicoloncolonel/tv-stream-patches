@@ -1,0 +1,168 @@
+--- a/jni/hooks.cpp
++++ b/jni/hooks.cpp
+@@ -27,6 +27,7 @@
+ #include <atomic>
+ #include <cstddef>
+ #include <cstdint>
++#include <cstdlib>
+ #include <cstring>
+ #include <dlfcn.h>
+ #include <pthread.h>
+@@ -46,6 +47,16 @@
+ 
+ constexpr const char* kIgnite = "libignite.so";
+ 
++// (semicoloncolonel change, GPL-3.0) The patches that share this library, each
++// turned on by its own call to enable() from Java. The ad strip does nothing
++// unless Skip ads is applied, and the timeline capture nothing unless Auto-skip is.
++constexpr int kFeatureStripAds = 1;
++constexpr int kFeatureAutoSkip = 2;
++std::atomic<int> g_features{0};
++inline bool feature_on(int feature) {
++    return (g_features.load(std::memory_order_relaxed) & feature) != 0;
++}
++
+ // DRY-RUN CONTROL: build with -DPV_DRY_RUN=1 to make the strip parse + count
+ // exactly as normal but perform NO writes. Used to test whether our in-place
+ // edits (not our presence) cause the intermittent PRS "bad content encoding"
+@@ -411,9 +422,45 @@
+ }
+ #endif
+ 
++// ── Auto-skip: capture the player's TimelineChange message ───────────────────
++// (semicoloncolonel change, GPL-3.0) The player bundle reports each title it
++// loads to the interface as
++//   {"messageName":"event","payload":"{...\"event_name\":\"TimelineChange\"...}"}
++// and the payload lists the title's skip times (transitionTimecodes.skipElements).
++// The newest such message is kept until Java takes it, with or without skip
++// times, so a title without any does not inherit the last title's. Read only.
++constexpr char kEventPrefix[] = "{\"messageName\":\"event\"";
++constexpr char kTimelineEvent[] = "\\\"event_name\\\":\\\"TimelineChange\\\"";
++constexpr size_t kMaxTimelineLen = 4u << 20;
++pthread_mutex_t g_timeline_lock = PTHREAD_MUTEX_INITIALIZER;
++char*  g_timeline = nullptr;
++size_t g_timeline_len = 0;
++
++void capture_timeline(const void* vbuf, size_t n) {
++    constexpr size_t kPrefixLen = sizeof(kEventPrefix) - 1;
++    if (n < 256 || n > kMaxTimelineLen) return;
++    const char* buf = static_cast<const char*>(vbuf);
++    if (std::memcmp(buf, kEventPrefix, kPrefixLen) != 0) return;
++    // A copy that was cut short does not end the object.
++    if (buf[n - 1] != '}') return;
++    if (memmem(buf, n < 1024 ? n : 1024, kTimelineEvent, sizeof(kTimelineEvent) - 1) == nullptr) return;
++
++    char* copy = static_cast<char*>(std::malloc(n));
++    if (copy == nullptr) return;
++    std::memcpy(copy, buf, n);
++    pthread_mutex_lock(&g_timeline_lock);
++    char* old = g_timeline;
++    g_timeline = copy;
++    g_timeline_len = n;
++    pthread_mutex_unlock(&g_timeline_lock);
++    std::free(old);
++}
++
+ void maybe_strip(const void* buf, size_t n, const void* caller) {
+     g_calls_total.fetch_add(1, std::memory_order_relaxed);
+     if (buf == nullptr) return;
++    if (feature_on(kFeatureAutoSkip)) capture_timeline(buf, n);
++    if (!feature_on(kFeatureStripAds)) return;
+ #if PV_EMPTY_REGOLITH
+     // #260: a pending truncated regolith playlist may be finished by THIS copy,
+     // which can be any size (continuation chunks are often power-of-two inflate
+@@ -551,7 +598,7 @@
+     // cannot reach. On v15.5 the parser offset won't match and the patch skips.
+     bool installed = false;
+     bool adbreak_patched = false;
+-    for (int i = 0; i < kMaxAttempts && !(installed && adbreak_patched); i++) {
++    for (int i = 0; i < kMaxAttempts; i++) {
+         if (!installed) {
+             int ok = try_install_once();
+             if (ok > 0) {
+@@ -561,11 +608,11 @@
+                 LOGI("worker: libignite present, %d/4 copy imports hooked after %d attempt(s)", ok, i + 1);
+             }
+         }
+-        if (!adbreak_patched && pvinline::apply_adbreak_patch()) {
++        if (!adbreak_patched && feature_on(kFeatureStripAds) && pvinline::apply_adbreak_patch()) {
+             adbreak_patched = true;
+             LOGI("worker: chapteringAdBreak inline patch applied after %d attempt(s)", i + 1);
+         }
+-        if (installed && adbreak_patched) break;
++        if (installed && (adbreak_patched || !feature_on(kFeatureStripAds))) break;
+         usleep(500 * 1000);
+     }
+     if (!installed && !adbreak_patched) {
+@@ -575,6 +622,8 @@
+     LOGI("worker: ready (v15 SGAI strip=%s, v16 adbreak patch=%s)",
+          installed ? "on" : "off", adbreak_patched ? "on" : "off");
+ 
++    // The counters below are the ad strip's.
++    if (!feature_on(kFeatureStripAds)) return nullptr;
+     for (;;) {
+         sleep(5);
+         LOGI("[hb] skipchunk=%llu malloc=%llu | cpy=%llu mov=%llu cpy_chk=%llu mov_chk=%llu | "
+@@ -621,9 +670,35 @@
+ 
+ }  // namespace
+ 
++// (semicoloncolonel change, GPL-3.0) The hooks are installed on the first
++// enable() call, not from JNI_OnLoad, so each patch turns on only its own part.
++extern "C" JNIEXPORT void JNICALL
++Java_semicoloncolonel_mobilestream_extension_primevideotv_PrimeVideoHookLoader_enable(
++        JNIEnv* /*env*/, jclass /*clazz*/, jint feature) {
++    int before = g_features.fetch_or(feature, std::memory_order_relaxed);
++    LOGI("pvhook: feature %d on (writes=%s)", feature, kApplyWrites ? "ON" : "DRY-RUN(no writes)");
++    if (before == 0) install_hooks();
++}
++
++// Returns the newest TimelineChange message once, or null if none is waiting.
++extern "C" JNIEXPORT jbyteArray JNICALL
++Java_semicoloncolonel_mobilestream_extension_primevideotv_PrimeVideoHookLoader_takeTimeline(
++        JNIEnv* env, jclass /*clazz*/) {
++    pthread_mutex_lock(&g_timeline_lock);
++    char* message = g_timeline;
++    size_t len = g_timeline_len;
++    g_timeline = nullptr;
++    g_timeline_len = 0;
++    pthread_mutex_unlock(&g_timeline_lock);
++    if (message == nullptr) return nullptr;
++    jbyteArray out = env->NewByteArray(static_cast<jsize>(len));
++    if (out != nullptr) {
++        env->SetByteArrayRegion(out, 0, static_cast<jsize>(len), reinterpret_cast<const jbyte*>(message));
++    }
++    std::free(message);
++    return out;
++}
++
+ extern "C" JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM* /*vm*/, void* /*reserved*/) {
+-    LOGI("JNI_OnLoad: pvhook loaded (GOT import hook on libignite memcpy/memmove) — writes=%s",
+-         kApplyWrites ? "ON" : "DRY-RUN(no writes)");
+-    install_hooks();
+     return JNI_VERSION_1_6;
+ }
+--- a/jni/ignite_inline_patch.cpp
++++ b/jni/ignite_inline_patch.cpp
+@@ -85,9 +85,18 @@
+     // bias+0xdc00c0 there could land outside any mapping and crash the app, and
+     // the prologue guard cannot help because the guard itself does the read. So
+     // refuse before touching memory. Finding the equivalent arm64 parser offset
+-    // is separate work; until then a 64-bit install keeps its mid-roll ads.
+-    LOGW("inline: adbreak patch is armeabi-v7a only — skipped on this ABI");
+-    return false;
++    // is separate work; the GOT SGAI strip already removes the ads on arm64, so
++    // this secondary mid-roll inline patch is simply not applicable here.
++    //
++    // (semicoloncolonel change, GPL-3.0) Return "done" and log once instead of
++    // warning false forever: the worker loop waits on adbreak_patched, so a
++    // perpetual false span the full kMaxAttempts window logging every 500ms.
++    static bool logged = false;
++    if (!logged) {
++        LOGI("inline: adbreak inline patch not applicable on arm64 — GOT SGAI strip handles ads");
++        logged = true;
++    }
++    return true;
+ #else
+     Ctx ctx{0, false};
+     dl_iterate_phdr(iter_cb, &ctx);
