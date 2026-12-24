@@ -45,7 +45,7 @@ Each row is a patch, the Android TV apps it is for, and what it does. Morphe Man
 | Mask live ad breaks | Pluto TV, Tubi (experimental, off by default) | Covers live ad breaks with a "We'll be right back!" screen and mutes them. Its Show it in your language option, experimental and off by default, shows the cover in your device's language when it is Arabic, Chinese, French, German, Greek, Italian, Korean, Portuguese, Russian, Spanish, Tagalog, or Vietnamese; other languages show English. |
 | Opt out of data sale & sharing | CBS News, Fox Local, Fox News | Starts the app opted out of the sale and sharing of your data. |
 | Reject tracking consent | NBA, NFL | Answers the app's tracking consent prompt with Reject All, so the prompt does not appear and the optional trackers stay off. |
-| Remove social sign-in | Tubi | Removes the Continue with Google sign-in option. |
+| Remove social sign-in | Tubi | Removes the Continue with Google sign-in option and stops the Google account picker from opening. |
 | Show release times | Apple TV | Shows the day and time in your time zone when an upcoming episode or title is released. |
 | Skip ads | Disney+, ESPN | Removes pre-roll, mid-roll, and pause ads. |
 | Skip ads (experimental) | ABC News | Removes the ads in on-demand videos and the ads shown when a video is paused. Its Mask live ad breaks option, on by default, covers live ad breaks with a "We'll be right back!" screen and mutes them. |
