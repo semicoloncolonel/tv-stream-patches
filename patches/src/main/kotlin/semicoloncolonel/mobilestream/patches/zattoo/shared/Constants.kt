@@ -1,9 +1,9 @@
 package semicoloncolonel.mobilestream.patches.zattoo.shared
 
 import app.morphe.patcher.patch.ApkFileType
-import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.FormFactor
+import semicoloncolonel.mobilestream.patches.shared.misc.devTarget
 
 object Constants {
     // The Android TV build of Zattoo shares its package name with the phone
@@ -17,7 +17,7 @@ object Constants {
         description = "The Android TV app. Patch the Android TV build: version code 179560413 for 6.2647.0.",
         apkFileType = ApkFileType.APKM,
         appIconColor = 0xF96522,
-        targets = listOf(AppTarget("6.2647.0", versionCode = 179560413, isExperimental = true)),
+        targets = listOf(devTarget("6.2647.0", versionCode = 179560413)),
         formFactor = FormFactor.TV,
     )
 }
