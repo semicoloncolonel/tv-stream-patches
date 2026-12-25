@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-23T22:49:32",
-  "description": "# [1.3.0-dev.31](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.3.0-dev.30...v1.3.0-dev.31) (2026-12-23)\n\n\n### Bug Fixes\n\n* **Apple TV:** Do not skip closing credits as an intro ([8a65616](https://github.com/semicoloncolonel/tv-stream-patches/commit/8a656161817ba30a18dd24cfd2e7fcc53b902a54))\n* **Apple TV:** Skip promos, recaps, and intros in every language ([9bf282e](https://github.com/semicoloncolonel/tv-stream-patches/commit/9bf282ef79d9609fcbb3cf30d1ce85081ae1ee30))\n* **Plex:** Support Plex 2026.23.1 ([d909bf4](https://github.com/semicoloncolonel/tv-stream-patches/commit/d909bf445dcc083999e49156f6d88d24e75b733a))\n* Support ABC News 11.14.0, Tubi 10.50.5001, and AMC+ 2.2.0 ([fe53ab8](https://github.com/semicoloncolonel/tv-stream-patches/commit/fe53ab857eb33eaf25c20b6250589827a034ef17))",
-  "download_url": "https://github.com/semicoloncolonel/tv-stream-patches/releases/download/v1.3.0-dev.31/patches-1.3.0-dev.31.mpp",
+  "created_at": "2026-12-25T00:30:15",
+  "description": "# [1.3.0-dev.32](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.3.0-dev.31...v1.3.0-dev.32) (2026-12-25)\n\n\n### Bug Fixes\n\n* **Prime Video:** Use updated skip times while a title plays ([da776a2](https://github.com/semicoloncolonel/tv-stream-patches/commit/da776a2d1b7017476522bbccf29f63a3c7f43559))\n* **Tubi:** Stop the Google account picker from opening ([d0df6bb](https://github.com/semicoloncolonel/tv-stream-patches/commit/d0df6bb94c4d9ad7cd36b2e0a71c786fc87f5adb))\n\n\n### Features\n\n* **Prime Video:** Add Auto-skip for recaps and intros ([6753bc4](https://github.com/semicoloncolonel/tv-stream-patches/commit/6753bc44065d441deafc5d0740599e556b0418ca))\n* **Prime Video:** Support 6.24.15 ([02be7fd](https://github.com/semicoloncolonel/tv-stream-patches/commit/02be7fdc1a7d2c5ec787a92181bbf720dad1a89d))",
+  "download_url": "https://github.com/semicoloncolonel/tv-stream-patches/releases/download/v1.3.0-dev.32/patches-1.3.0-dev.32.mpp",
   "signature_download_url": "",
-  "version": "1.3.0-dev.31",
+  "version": "1.3.0-dev.32",
   "public_key": "6sNE7CnUmEbvfVcaYklfOzJuN60m4+HH2LKlqlxhSN0="
 }

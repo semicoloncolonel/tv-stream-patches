@@ -1,3 +1,17 @@
+# [1.3.0-dev.32](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.3.0-dev.31...v1.3.0-dev.32) (2026-12-25)
+
+
+### Bug Fixes
+
+* **Prime Video:** Use updated skip times while a title plays ([da776a2](https://github.com/semicoloncolonel/tv-stream-patches/commit/da776a2d1b7017476522bbccf29f63a3c7f43559))
+* **Tubi:** Stop the Google account picker from opening ([d0df6bb](https://github.com/semicoloncolonel/tv-stream-patches/commit/d0df6bb94c4d9ad7cd36b2e0a71c786fc87f5adb))
+
+
+### Features
+
+* **Prime Video:** Add Auto-skip for recaps and intros ([6753bc4](https://github.com/semicoloncolonel/tv-stream-patches/commit/6753bc44065d441deafc5d0740599e556b0418ca))
+* **Prime Video:** Support 6.24.15 ([02be7fd](https://github.com/semicoloncolonel/tv-stream-patches/commit/02be7fdc1a7d2c5ec787a92181bbf720dad1a89d))
+
 # [1.3.0-dev.31](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.3.0-dev.30...v1.3.0-dev.31) (2026-12-23)
 
 
