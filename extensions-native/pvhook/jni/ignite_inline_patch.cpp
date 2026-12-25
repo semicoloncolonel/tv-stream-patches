@@ -1,8 +1,8 @@
 // ignite_inline_patch.cpp — see ignite_inline_patch.h.
 //
 // ELF32 / ARM (Thumb). Finds libignite's load bias via dl_iterate_phdr, then
-// overwrites the entry of the chapteringAdBreak parser (FUN_00dd00c0, ELF vaddr
-// 0xDC00C0) with a 6-byte Thumb stub that forces the parsed flag to false:
+// overwrites the entry of the chapteringAdBreak parser (FUN_00dd00c0 on 6.24.7)
+// with a 6-byte Thumb stub that forces the parsed flag to false:
 //
 //     movs r1, #0        ; 2100   r1 = 0
 //     strb r1, [r0]      ; 7001   *out = 0   (out == r0 on entry)
@@ -34,19 +34,30 @@ namespace {
 
 constexpr const char* kIgnite = "libignite.so";
 
-// FUN_00dd00c0 (chapteringAdBreak parser) — ELF vaddr, 6.24.7 v7a (v16.0.0.332).
-// (Ghidra IMAGE_BASE is 0x10000, so its 0x00dd00c0 == ELF vaddr 0xdc00c0.)
-constexpr uintptr_t kParserVaddr = 0x00dc00c0;
+// (semicoloncolonel change, GPL-3.0) The parser moves in every release (ELF vaddr
+// 0xDC00C0 on 6.24.7, 0xDC6450 on 6.24.13, 0xF2DC3C on 6.24.15), so it is found by
+// its opening instead of a fixed offset. These 32 bytes hold no address, and they
+// are the same in 6.24.13 and 6.24.15, once in each.
+constexpr uint8_t kOpening[32] = {
+    0xf0, 0xb5, 0x03, 0xaf, 0x4d, 0xf8, 0x04, 0xbd, 0x88, 0xb0, 0x04, 0x46, 0x1b, 0x48, 0x02, 0xad,
+    0x0e, 0x46, 0x78, 0x44, 0x00, 0x68, 0x00, 0x68, 0x07, 0x90, 0x00, 0x20, 0x20, 0x70, 0x28, 0x46,
+};
 
-// Prologue guard: the real function starts with `push {r4-r7,lr}; add r7,sp,#12`.
-// If this doesn't match at runtime, the offset drifted (new app version) — skip.
-constexpr uint8_t kExpectPrologue[6] = {0xf0, 0xb5, 0x03, 0xaf, 0x4d, 0xf8};
+// The parser then loads the option's name: ldr r1,[pc,#0x50] / add r0,pc / add r1,pc.
+// A match counts only when that address holds this text.
+constexpr size_t kLoadNameAt = 0x34;
+constexpr uint8_t kLoadName[6] = {0x14, 0x49, 0x78, 0x44, 0x79, 0x44};
+constexpr size_t kNameOffsetAt = 0x50;
+constexpr size_t kAddPcAt = 0x38;
+constexpr char kOptionName[] = "chapteringAdBreak";
 
 // Replacement: movs r1,#0 / strb r1,[r0] / bx lr  (little-endian Thumb).
 constexpr uint8_t kStub[6] = {0x00, 0x21, 0x01, 0x70, 0x70, 0x47};
 
 struct Ctx {
     uintptr_t bias;
+    uintptr_t text;    // the executable segment
+    size_t text_len;
     bool found;
 };
 
@@ -55,9 +66,50 @@ int iter_cb(struct dl_phdr_info* info, size_t /*size*/, void* data) {
     if (info->dlpi_name == nullptr) return 0;
     if (strstr(info->dlpi_name, kIgnite) == nullptr) return 0;
     ctx->bias = static_cast<uintptr_t>(info->dlpi_addr);
-    ctx->found = true;
+    for (int i = 0; i < info->dlpi_phnum; i++) {
+        const auto& segment = info->dlpi_phdr[i];
+        if (segment.p_type == PT_LOAD && (segment.p_flags & PF_X) != 0) {
+            ctx->text = ctx->bias + segment.p_vaddr;
+            ctx->text_len = segment.p_filesz;
+            break;
+        }
+    }
+    ctx->found = ctx->text != 0;
     return 1;  // stop
 }
+
+#if defined(__arm__)
+// Whether the function at this address loads the option's name.
+bool loads_option_name(const Ctx& ctx, uintptr_t function) {
+    const uintptr_t end = ctx.text + ctx.text_len;
+    const uintptr_t literal = ((function + kLoadNameAt + 4) & ~uintptr_t{3}) + kNameOffsetAt;
+    if (literal + sizeof(uint32_t) > end) return false;
+    if (memcmp((const void*)(function + kLoadNameAt), kLoadName, sizeof(kLoadName)) != 0) return false;
+    uint32_t offset;
+    memcpy(&offset, (const void*)literal, sizeof(offset));
+    const uintptr_t name = function + kAddPcAt + 4 + offset;
+    if (name < ctx.text || name + sizeof(kOptionName) > end) return false;
+    return memcmp((const void*)name, kOptionName, sizeof(kOptionName)) == 0;
+}
+
+// The parser's address, or 0 when it is not found exactly once.
+uintptr_t find_parser(const Ctx& ctx) {
+    const uintptr_t end = ctx.text + ctx.text_len;
+    uintptr_t parser = 0;
+    uintptr_t from = ctx.text;
+    while (from < end) {
+        const void* hit = memmem((const void*)from, end - from, kOpening, sizeof(kOpening));
+        if (hit == nullptr) break;
+        const auto function = (uintptr_t)hit;
+        if ((function & 1) == 0 && loads_option_name(ctx, function)) {
+            if (parser != 0) return 0;
+            parser = function;
+        }
+        from = function + 2;
+    }
+    return parser;
+}
+#endif  // __arm__
 
 // Make [addr, addr+len) writable+executable, run fn, restore RX, flush icache.
 bool patch_bytes(uintptr_t addr, const uint8_t* bytes, size_t len) {
@@ -78,55 +130,29 @@ bool patch_bytes(uintptr_t addr, const uint8_t* bytes, size_t len) {
 
 }  // namespace
 
-bool apply_adbreak_patch() {
+AdBreakPatch apply_adbreak_patch() {
 #if !defined(__arm__)
-    // ARM32-Thumb ONLY. kParserVaddr and both byte patterns were measured on the
-    // armeabi-v7a slice of 6.24.7; on arm64 that offset means nothing. Reading
-    // bias+0xdc00c0 there could land outside any mapping and crash the app, and
-    // the prologue guard cannot help because the guard itself does the read. So
-    // refuse before touching memory. Finding the equivalent arm64 parser offset
-    // is separate work; the GOT SGAI strip already removes the ads on arm64, so
-    // this secondary mid-roll inline patch is simply not applicable here.
-    //
-    // (semicoloncolonel change, GPL-3.0) Return "done" and log once instead of
-    // warning false forever: the worker loop waits on adbreak_patched, so a
-    // perpetual false span the full kMaxAttempts window logging every 500ms.
-    static bool logged = false;
-    if (!logged) {
-        LOGI("inline: adbreak inline patch not applicable on arm64 — GOT SGAI strip handles ads");
-        logged = true;
-    }
-    return true;
+    // ARM32-Thumb ONLY. The byte patterns are Thumb code, so there is nothing to
+    // look for on arm64. Finding the equivalent arm64 parser is separate work; the
+    // GOT SGAI strip already removes the ads on arm64, so this secondary mid-roll
+    // inline patch is simply not applicable here.
+    LOGI("inline: adbreak inline patch not applicable on arm64 — GOT SGAI strip handles ads");
+    return AdBreakPatch::kUnavailable;
 #else
-    Ctx ctx{0, false};
+    Ctx ctx{0, 0, 0, false};
     dl_iterate_phdr(iter_cb, &ctx);
-    if (!ctx.found) {
-        LOGW("inline: libignite not mapped yet — adbreak patch deferred");
-        return false;
+    if (!ctx.found) return AdBreakPatch::kNotLoaded;
+
+    const uintptr_t target = find_parser(ctx);
+    if (target == 0) {
+        LOGE("inline: chapteringAdBreak parser not found in this version — skipping adbreak patch");
+        return AdBreakPatch::kUnavailable;
     }
-
-    const uintptr_t target = ctx.bias + kParserVaddr;
-
-    // Idempotency: if our stub is already there, don't re-patch.
-    if (memcmp((const void*)target, kStub, sizeof(kStub)) == 0) {
-        LOGI("inline: adbreak patch already applied @%p", (void*)target);
-        return true;
-    }
-
-    // Version guard — verify the parser prologue before writing.
-    if (memcmp((const void*)target, kExpectPrologue, sizeof(kExpectPrologue)) != 0) {
-        const uint8_t* g = (const uint8_t*)target;
-        LOGE("inline: prologue mismatch @%p (got %02x %02x %02x %02x %02x %02x) — "
-             "version drift, skipping adbreak patch", (void*)target,
-             g[0], g[1], g[2], g[3], g[4], g[5]);
-        return false;
-    }
-
-    if (!patch_bytes(target, kStub, sizeof(kStub))) return false;
+    if (!patch_bytes(target, kStub, sizeof(kStub))) return AdBreakPatch::kUnavailable;
 
     LOGI("inline: chapteringAdBreak parser neutralized @%p (bias=%p +0x%x) — mid-roll flag forced false",
-         (void*)target, (void*)ctx.bias, (unsigned)kParserVaddr);
-    return true;
+         (void*)target, (void*)ctx.bias, (unsigned)(target - ctx.bias));
+    return AdBreakPatch::kApplied;
 #endif  // __arm__
 }
 

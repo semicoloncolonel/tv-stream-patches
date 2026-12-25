@@ -9,17 +9,20 @@
 //                    FALSE zeroes them = NO break).
 //
 // This applies a self-contained 6-byte inline patch to the parser FUN_00dd00c0
-// (ELF vaddr 0xDC00C0 on 6.24.7 v7a) forcing chapteringAdBreak := false. No hook
+// (6.24.7 v7a) forcing chapteringAdBreak := false. No hook
 // library (ShadowHook/ByteHook fail on this Onn ROM — see CMakeLists.txt).
 
 #pragma once
 
 namespace pvinline {
 
-// Locate libignite and apply the chapteringAdBreak-false inline patch. Verifies
-// the target prologue first; on any mismatch (version drift) it skips and logs,
-// so a wrong version degrades gracefully instead of corrupting .text. Returns
-// true iff the patch was written. Safe to call once libignite is mapped.
-bool apply_adbreak_patch();
+// (semicoloncolonel change, GPL-3.0) What became of the patch. Only kNotLoaded is
+// worth another try.
+enum class AdBreakPatch { kNotLoaded, kApplied, kUnavailable };
+
+// Find the chapteringAdBreak parser in libignite and force its flag to false. When
+// the parser is not found, nothing is written and the reason is logged once, so an
+// unknown version degrades gracefully instead of corrupting .text.
+AdBreakPatch apply_adbreak_patch();
 
 }  // namespace pvinline

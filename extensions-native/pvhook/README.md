@@ -32,11 +32,15 @@ the intro and recap times of each title. `takeTimeline` hands it to
 `jni/hooks.cpp` adds the timeline capture and the switch for each part, and
 installs the hooks on the first `enable` call instead of from `JNI_OnLoad`.
 
-In `jni/ignite_inline_patch.cpp`, upstream's `apply_adbreak_patch()` returns
-`false` on arm64 and logs a warning, so the worker loop retries it every 500 ms
-for the full attempt window. This version returns `true` on arm64 and logs once
-that the inline patch does not apply there, because the GOT strip already
-handles ads on that ABI.
+In `jni/ignite_inline_patch.cpp`, upstream patches the `chapteringAdBreak` parser at a
+fixed address measured on 6.24.7. The parser moves in every release, so this version
+finds it by its opening bytes and by the option name it loads. It is patched only when
+exactly one function matches. The addresses found are `0xDC6450` in 6.24.13 and
+`0xF2DC3C` in 6.24.15.
+
+Upstream also retries every 500 ms when the patch cannot be applied, which includes
+every arm64 device. This version logs the reason once and stops. On arm64, the GOT
+strip handles the ads.
 
 Upstream's `timeline_action_patch.*` and `xray_*.h` research files are not compiled, so they
 are not included here.
@@ -58,8 +62,8 @@ NDK 28.2.13676358, both are byte-identical to the shipped files:
 
 | ABI | Shipped SHA-1 |
 | --- | --- |
-| arm64-v8a | `fafeb3d5e13e37cccda9bc68a34e68969f4164da` |
-| armeabi-v7a | `939bb6e4994ae3c069d22dec09a49796232ab363` |
+| arm64-v8a | `21e48ea9844f47c2532226dee1c84c95016e9d34` |
+| armeabi-v7a | `60f29fa3c727e5f5cac750a7b7681d782a3f1d0c` |
 
 `jni/CMakeLists.txt` is upstream's unchanged file. It builds the same sources
 with the same defines, but the NDK toolchain adds its default flags, so that
