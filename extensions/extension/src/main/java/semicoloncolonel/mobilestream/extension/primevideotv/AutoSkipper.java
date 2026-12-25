@@ -110,13 +110,10 @@ public final class AutoSkipper {
             boolean wentBack = position < lastPosition - REWIND_MS;
             lastPosition = position;
 
-            SkipTimes.Part part = null;
-            for (SkipTimes.Part candidate : parts) {
-                if (position >= candidate.start && position < candidate.end) part = candidate;
-            }
-            boolean entered = part != currentPart;
+            SkipTimes.Part part = SkipTimes.at(parts, position);
+            boolean entered = part != null && !part.sameAs(currentPart);
             currentPart = part;
-            if (part == null || !entered || wentBack) return;
+            if (!entered || wentBack) return;
             if (!(part.recap ? skipRecaps() : skipIntros())) return;
             if (part.end - position < MIN_SKIP_MS) return;
 
@@ -131,12 +128,15 @@ public final class AutoSkipper {
         byte[] message = PrimeVideoHookLoader.nextTimeline();
         if (message == null) return;
         Map<String, List<SkipTimes.Part>> read = SkipTimes.parse(new String(message, StandardCharsets.UTF_8));
-        // The same title is reported again as its timeline changes. New part
-        // objects would look like newly entered parts, so keep the known ones.
         List<SkipTimes.Part> known = titles.get(currentTitle);
         List<SkipTimes.Part> reported = read.get(currentTitle);
-        if (known != null && reported != null && known.size() == reported.size()) {
+        if (known != null && reported == null) {
+            // A message about the next title only.
             read.put(currentTitle, known);
+        } else if (reported != null && currentPart != null) {
+            // The title's times can change while it plays. A part that was
+            // already skipped or left alone stays so under its new times.
+            currentPart = SkipTimes.at(reported, lastPosition);
         }
         titles = read;
         for (Map.Entry<String, List<SkipTimes.Part>> title : read.entrySet()) {

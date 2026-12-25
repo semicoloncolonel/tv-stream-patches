@@ -23,6 +23,10 @@ final class SkipTimes {
             this.start = start;
             this.end = end;
         }
+
+        boolean sameAs(Part other) {
+            return other != null && recap == other.recap && start == other.start && end == other.end;
+        }
     }
 
     private SkipTimes() {
@@ -52,6 +56,15 @@ final class SkipTimes {
             }
         }
         return titles;
+    }
+
+    /** The part that the position is in, or null. */
+    static Part at(List<Part> parts, long position) {
+        Part found = null;
+        for (Part part : parts) {
+            if (position >= part.start && position < part.end) found = part;
+        }
+        return found;
     }
 
     private static List<Part> parts(JSONArray elements) {
