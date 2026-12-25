@@ -80,12 +80,10 @@ body:
         - "Plex"
         - "Pluto TV"
         - "Prime Video"
-        - "Rakuten TV"
         - "Starz"
         - "The Roku Channel"
         - "Tubi"
         - "YouTube TV"
-        - "Zattoo"
         - "Other (name it in the description)"
     validations:
       required: true

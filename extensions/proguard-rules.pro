@@ -195,8 +195,3 @@
     public static void register(java.lang.Object);
     public static void onAdEvent(java.lang.Object, java.lang.Object);
 }
-
-# Rakuten TV — "Skip ads". attach() is called only from injected smali.
--keep class semicoloncolonel.mobilestream.extension.rakuten.RakutenAds {
-    public static void attach(android.webkit.WebView);
-}

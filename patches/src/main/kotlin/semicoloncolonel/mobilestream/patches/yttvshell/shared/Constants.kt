@@ -43,7 +43,6 @@ object Constants {
             AppTarget(
                 version = "4.01.03",
                 versionCode = 401003320,
-                isExperimental = true,
                 description = "Android TV build, Android 12 or later",
             ),
         ),
