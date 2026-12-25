@@ -590,14 +590,15 @@ void* worker_thread(void*) {
     // Two independent layers, because v15 and v16 deliver mid-rolls differently:
     //   installed       — v15 SGAI: GOT import hooks, strip the getVideoAds
     //                     (regolith) RESPONSE as it is copied.
-    //   adbreak_patched — v16 native: inline-patch the chapteringAdBreak parser
+    //   adbreak         — v16 native: inline-patch the chapteringAdBreak parser
     //                     so the engine never schedules a break at all, which is
     //                     why a working v16 session logs NO PVKILL/rego lines —
     //                     there is no ad response to strip.
     // Install both and keep going if only one lands; each covers ads the other
-    // cannot reach. On v15.5 the parser offset won't match and the patch skips.
+    // cannot reach. On a version without the known parser the patch skips.
+    using pvinline::AdBreakPatch;
     bool installed = false;
-    bool adbreak_patched = false;
+    AdBreakPatch adbreak = AdBreakPatch::kNotLoaded;
     for (int i = 0; i < kMaxAttempts; i++) {
         if (!installed) {
             int ok = try_install_once();
@@ -608,19 +609,18 @@ void* worker_thread(void*) {
                 LOGI("worker: libignite present, %d/4 copy imports hooked after %d attempt(s)", ok, i + 1);
             }
         }
-        if (!adbreak_patched && feature_on(kFeatureStripAds) && pvinline::apply_adbreak_patch()) {
-            adbreak_patched = true;
-            LOGI("worker: chapteringAdBreak inline patch applied after %d attempt(s)", i + 1);
+        if (adbreak == AdBreakPatch::kNotLoaded && feature_on(kFeatureStripAds)) {
+            adbreak = pvinline::apply_adbreak_patch();
         }
-        if (installed && (adbreak_patched || !feature_on(kFeatureStripAds))) break;
+        if (installed && (adbreak != AdBreakPatch::kNotLoaded || !feature_on(kFeatureStripAds))) break;
         usleep(500 * 1000);
     }
-    if (!installed && !adbreak_patched) {
+    if (!installed) {
         LOGE("worker: libignite never appeared within cap — no strip installed");
         return nullptr;
     }
     LOGI("worker: ready (v15 SGAI strip=%s, v16 adbreak patch=%s)",
-         installed ? "on" : "off", adbreak_patched ? "on" : "off");
+         feature_on(kFeatureStripAds) ? "on" : "off", adbreak == AdBreakPatch::kApplied ? "on" : "off");
 
     // The counters below are the ad strip's.
     if (!feature_on(kFeatureStripAds)) return nullptr;
