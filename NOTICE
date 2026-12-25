@@ -35,8 +35,10 @@ Credits:
   primevideo-libignite-native hook: the libignite memcpy/memmove GOT import
   hook, the intraTitlePlaylist remote-strip, and the regolith getVideoAds
   empty. It is their source, built here for arm64-v8a and armeabi-v7a,
-  with one change: the v7a-only chapteringAdBreak inline patch reports "not
-  applicable" on arm64 rather than logging every tick.
+  with these changes: the v7a-only chapteringAdBreak inline patch reports "not
+  applicable" on arm64 rather than logging every tick, and the library also
+  keeps the player's timeline message for Auto-skip, with a switch for each
+  part. The modified source is in extensions-native/pvhook.
   Source: https://github.com/ajstrick81/morphe-androidtv-patches
   libpvhook.so source: https://github.com/ajstrick81/morphe-androidtv-patches/tree/main/experimental/primevideo-libignite-native
 
