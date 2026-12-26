@@ -12,7 +12,7 @@ Patches marked *off by default* must be turned on in Morphe Manager. *Experiment
 
 ### New app
 
-- **AMC+:** Disable over-the-air updates, Skip ads (experimental). Off by default: Block analytics & tracking (experimental), Disable auto-updates. Skip ads has not been tested on a plan with ads. Subscribe in the official app or on the AMC+ website first, because purchases do not work in a patched app. Patch the full `.apkm` bundle, not a single `.apk`.
+- **AMC+:** Disable over-the-air updates, Skip ads (experimental). Off by default: Block analytics & tracking (experimental), Disable auto-updates. Skip ads has not been tested on a plan with ads. Subscribe in the official app or on the AMC+ website first, because purchases do not work in a patched app. Patch the full bundle, not a single `.apk`.
 
 ### New patches
 
@@ -27,7 +27,7 @@ Patches marked *off by default* must be turned on in Morphe Manager. *Experiment
 
 - **Apple TV:** Auto-skip works in every language the app supports, not only English.
 - **Fox One** and **The Roku Channel:** Disable Pairip license check works on devices without the Play Store, such as a Fire TV.
-- **Pluto TV:** On a Fire TV, patch the Amazon Appstore build, 17.6.0, so that Continue Watching saves your place.
+- **Pluto TV:** On a Fire TV, patch the Amazon Appstore build of 17.6.0, so that Continue Watching saves your place.
 - **Prime Video:** Both of the ways Skip ads removes ads work again on 32-bit devices, which include most Android TV devices.
 - **Tubi:** Remove social sign-in also stops the Google account picker from opening.
 
@@ -38,7 +38,7 @@ The earlier versions are still supported.
 <details>
 <summary>20 apps now have patches for a newer version</summary>
 
-ABC News 11.14.0 · Apple TV 17.0.5 · CNN 26.11.0 · Disney+ 26.23.1+rc1-2026.12.17 · ESPN 6.14.0 · Fandango at Home 10.21.a012 · Fox Local 2.19.3 · Fox One 1.23.0 · HBO Max 22.2.0.77 · JustWatch 26.49.8 · MGM+ 244.0.2026244001 · NBA 1.6.0.20261209170255 · NFL 18.30.0 · PBS 5.28.0 · Plex 2026.24.0 (Android 12L or later) and 2026.23.1 · Pluto TV 17.6.0 (Amazon Appstore build) · Prime Video 6.24.15 · Starz 6.12.4 · Tubi 10.50.5001 · YT TV+ 8.07.302
+ABC News 11.14.0 · Apple TV 17.0.5 · CNN 26.11.0 · Disney+ 26.23.1+rc1-2026.12.17 · ESPN 6.14.0 · Fandango at Home 10.21.a012 · Fox Local 2.19.3 · Fox One 1.23.0 · HBO Max 22.2.0.77 · JustWatch 26.49.8 · MGM+ 244.0.2026244001 · NBA 1.6.0.20261209170255 · NFL 18.30.0 · PBS 5.28.0 · Plex 2026.24.0 (Android 12L or later) and 2026.23.1 · Pluto TV 17.6.0 · Prime Video 6.24.15 · Starz 6.12.4 · Tubi 10.50.5001 · YT TV+ 8.07.302
 
 </details>
 

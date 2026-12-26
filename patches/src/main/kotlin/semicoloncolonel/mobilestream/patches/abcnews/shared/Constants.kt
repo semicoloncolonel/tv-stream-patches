@@ -4,7 +4,6 @@ import app.morphe.patcher.patch.ApkFileType
 import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.FormFactor
-import semicoloncolonel.mobilestream.patches.shared.misc.devTarget
 import semicoloncolonel.mobilestream.patches.shared.misc.requireNativeLibsPatch
 
 // The Android TV app shares its package name with the phone app, but it is a
@@ -13,13 +12,13 @@ object Constants {
     val COMPATIBILITY = Compatibility(
         name = "ABC News",
         packageName = "com.abc.abcnews",
-        description = "The Android TV app. Patch the Android TV build: version code 53550563 for 11.12.0.",
+        description = "The Android TV app. Patch the Android TV build, not the phone build.",
         apkFileType = ApkFileType.APKM,
         appIconColor = 0x0A0A0A,
         targets = listOf(
             AppTarget("11.12.0", versionCode = 53550563),
             AppTarget("11.13.0", versionCode = 53550569),
-            devTarget("11.14.0", versionCode = 53550583),
+            AppTarget("11.14.0", versionCode = 53550583),
         ),
         formFactor = FormFactor.TV,
     )

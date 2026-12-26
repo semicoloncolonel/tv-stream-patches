@@ -1,9 +1,9 @@
 package semicoloncolonel.mobilestream.patches.amcplus.shared
 
 import app.morphe.patcher.patch.ApkFileType
+import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.FormFactor
-import semicoloncolonel.mobilestream.patches.shared.misc.devTarget
 
 object Constants {
     // AMC+ for Android TV is an Expo / React Native app (Hermes bytecode) on
@@ -18,8 +18,8 @@ object Constants {
         apkFileType = ApkFileType.APKM,
         appIconColor = 0x171717,
         targets = listOf(
-            devTarget("2.1.0", versionCode = 200001206),
-            devTarget("2.2.0", versionCode = 200001234),
+            AppTarget("2.1.0", versionCode = 200001206),
+            AppTarget("2.2.0", versionCode = 200001234),
         ),
         formFactor = FormFactor.TV,
     )
