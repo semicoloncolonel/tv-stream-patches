@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.4.0-dev.2",
+  "version": "1.4.0-dev.3",
   "patches": [
     {
       "name": "Allow screenshots",
@@ -11,7 +11,7 @@
         {
           "packageName": "com.cnn.mobile.android.tv",
           "name": "CNN",
-          "description": "The Android TV app. Patch the Android TV build: version code 10894 for 26.10.1.",
+          "description": "The Android TV app, a separate app from the phone build.",
           "apkFileType": "APKM",
           "appIconColor": "#CC0000",
           "signatures": null,
@@ -289,7 +289,7 @@
         {
           "packageName": "com.abc.abcnews",
           "name": "ABC News",
-          "description": "The Android TV app. Patch the Android TV build: version code 53550563 for 11.12.0.",
+          "description": "The Android TV app. Patch the Android TV build, not the phone build.",
           "apkFileType": "APKM",
           "appIconColor": "#0A0A0A",
           "signatures": null,
@@ -489,7 +489,7 @@
         {
           "packageName": "com.cnn.mobile.android.tv",
           "name": "CNN",
-          "description": "The Android TV app. Patch the Android TV build: version code 10894 for 26.10.1.",
+          "description": "The Android TV app, a separate app from the phone build.",
           "apkFileType": "APKM",
           "appIconColor": "#CC0000",
           "signatures": null,
@@ -533,7 +533,7 @@
         {
           "packageName": "com.disney.disneyplus",
           "name": "Disney+",
-          "description": "The Disney+ app. Patch the build with version code 1793662190.",
+          "description": "The Disney+ app for Android TV. Patch the Android TV build, not the phone build.",
           "apkFileType": "APKM",
           "appIconColor": "#113CCF",
           "signatures": null,
@@ -635,7 +635,7 @@
         {
           "packageName": "air.com.vudu.air.DownloaderTablet",
           "name": "Fandango at Home",
-          "description": "The Android TV app, formerly Vudu. Patch the Android TV build: version code 179219068 for 10.20.a016.",
+          "description": "The Android TV app, formerly Vudu. Patch the Android TV build, not the phone build.",
           "apkFileType": "APKM",
           "appIconColor": "#3D7CF4",
           "signatures": null,
@@ -679,7 +679,7 @@
         {
           "packageName": "com.fox.fts.android",
           "name": "Fox Local",
-          "description": "The Android TV app. Patch the Android TV build: version code 202610272 for 2.18.1.",
+          "description": "The Android TV app. Patch the Android TV build, not the phone build.",
           "apkFileType": "APKM",
           "appIconColor": "#031840",
           "signatures": null,
@@ -747,7 +747,7 @@
         {
           "packageName": "com.foxnews.android",
           "name": "Fox News",
-          "description": "The Android TV app. Patch the Android TV build: version code 2026101618 for 5.6.0.",
+          "description": "The Android TV app. Patch the Android TV build, not the phone build.",
           "apkFileType": "APKM",
           "appIconColor": "#003366",
           "signatures": null,
@@ -1108,7 +1108,7 @@
         {
           "packageName": "com.moviesanywhere.goo",
           "name": "Movies Anywhere",
-          "description": "The Android TV app. Patch the Android TV build: version code 46063572 for 1.33.0-tv.",
+          "description": "The Android TV app. Patch the Android TV build, not the phone build.",
           "apkFileType": "APKM",
           "appIconColor": "#5A2D82",
           "signatures": null,
@@ -1215,7 +1215,7 @@
         {
           "packageName": "com.cnbc.client",
           "name": "CNBC",
-          "description": "The Android TV app. Patch the Android TV build: version code 15050 for 7.10.0.",
+          "description": "The Android TV app. Patch the Android TV build, not the phone build.",
           "apkFileType": "APKM",
           "appIconColor": "#005594",
           "signatures": null,
@@ -1238,7 +1238,7 @@
         {
           "packageName": "com.zumobi.msnbc",
           "name": "NBC News",
-          "description": "The Android TV app. Patch the Android TV build: version code 1720220050 for 7.9.1.",
+          "description": "The Android TV app. Patch the Android TV build, not the phone build.",
           "apkFileType": "APKM",
           "appIconColor": "#0A0A0A",
           "signatures": null,
@@ -1261,7 +1261,7 @@
         {
           "packageName": "com.nbcnews.msnbc.mobile",
           "name": "MS NOW",
-          "description": "The Android TV app. Patch the Android TV build: version code 220050 for 7.10.2.",
+          "description": "The Android TV app. Patch the Android TV build, not the phone build.",
           "apkFileType": "APKM",
           "appIconColor": "#0A2240",
           "signatures": null,
@@ -1540,7 +1540,7 @@
               },
               "isExperimental": false,
               "minSdk": null,
-              "description": "Amazon Appstore build, for Fire TV"
+              "description": null
             },
             {
               "version": "17.4.0",
@@ -1627,7 +1627,7 @@
         {
           "packageName": "com.bydeluxe.d3.android.program.starz",
           "name": "Starz",
-          "description": "The Starz app. Patch the Android TV build: version code 9511 for 6.12.1, or 9510 for 6.12.0.",
+          "description": "The Starz app for Android TV. Its version codes start with 9, and the phone app's start with 4.",
           "apkFileType": "APKM",
           "appIconColor": "#000000",
           "signatures": null,
@@ -2093,7 +2093,7 @@
         {
           "packageName": "com.disney.disneyplus",
           "name": "Disney+",
-          "description": "The Disney+ app. Patch the build with version code 1793662190.",
+          "description": "The Disney+ app for Android TV. Patch the Android TV build, not the phone build.",
           "apkFileType": "APKM",
           "appIconColor": "#113CCF",
           "signatures": null,
@@ -2163,7 +2163,7 @@
               },
               "isExperimental": false,
               "minSdk": null,
-              "description": "Amazon Appstore build, for Fire TV"
+              "description": null
             },
             {
               "version": "17.4.0",
@@ -2392,7 +2392,7 @@
         {
           "packageName": "com.bydeluxe.d3.android.program.starz",
           "name": "Starz",
-          "description": "The Starz app. Patch the Android TV build: version code 9511 for 6.12.1, or 9510 for 6.12.0.",
+          "description": "The Starz app for Android TV. Its version codes start with 9, and the phone app's start with 4.",
           "apkFileType": "APKM",
           "appIconColor": "#000000",
           "signatures": null,
@@ -2779,7 +2779,7 @@
         {
           "packageName": "com.moviesanywhere.goo",
           "name": "Movies Anywhere",
-          "description": "The Android TV app. Patch the Android TV build: version code 46063572 for 1.33.0-tv.",
+          "description": "The Android TV app. Patch the Android TV build, not the phone build.",
           "apkFileType": "APKM",
           "appIconColor": "#5A2D82",
           "signatures": null,
@@ -2802,7 +2802,7 @@
         {
           "packageName": "air.com.vudu.air.DownloaderTablet",
           "name": "Fandango at Home",
-          "description": "The Android TV app, formerly Vudu. Patch the Android TV build: version code 179219068 for 10.20.a016.",
+          "description": "The Android TV app, formerly Vudu. Patch the Android TV build, not the phone build.",
           "apkFileType": "APKM",
           "appIconColor": "#3D7CF4",
           "signatures": null,
@@ -2837,7 +2837,7 @@
         {
           "packageName": "com.cnbc.client",
           "name": "CNBC",
-          "description": "The Android TV app. Patch the Android TV build: version code 15050 for 7.10.0.",
+          "description": "The Android TV app. Patch the Android TV build, not the phone build.",
           "apkFileType": "APKM",
           "appIconColor": "#005594",
           "signatures": null,
@@ -2860,7 +2860,7 @@
         {
           "packageName": "com.zumobi.msnbc",
           "name": "NBC News",
-          "description": "The Android TV app. Patch the Android TV build: version code 1720220050 for 7.9.1.",
+          "description": "The Android TV app. Patch the Android TV build, not the phone build.",
           "apkFileType": "APKM",
           "appIconColor": "#0A0A0A",
           "signatures": null,
@@ -2883,7 +2883,7 @@
         {
           "packageName": "com.nbcnews.msnbc.mobile",
           "name": "MS NOW",
-          "description": "The Android TV app. Patch the Android TV build: version code 220050 for 7.10.2.",
+          "description": "The Android TV app. Patch the Android TV build, not the phone build.",
           "apkFileType": "APKM",
           "appIconColor": "#0A2240",
           "signatures": null,
@@ -2906,7 +2906,7 @@
         {
           "packageName": "com.abc.abcnews",
           "name": "ABC News",
-          "description": "The Android TV app. Patch the Android TV build: version code 53550563 for 11.12.0.",
+          "description": "The Android TV app. Patch the Android TV build, not the phone build.",
           "apkFileType": "APKM",
           "appIconColor": "#0A0A0A",
           "signatures": null,
@@ -2976,7 +2976,7 @@
         {
           "packageName": "com.cnn.mobile.android.tv",
           "name": "CNN",
-          "description": "The Android TV app. Patch the Android TV build: version code 10894 for 26.10.1.",
+          "description": "The Android TV app, a separate app from the phone build.",
           "apkFileType": "APKM",
           "appIconColor": "#CC0000",
           "signatures": null,
@@ -3011,7 +3011,7 @@
         {
           "packageName": "com.fox.fts.android",
           "name": "Fox Local",
-          "description": "The Android TV app. Patch the Android TV build: version code 202610272 for 2.18.1.",
+          "description": "The Android TV app. Patch the Android TV build, not the phone build.",
           "apkFileType": "APKM",
           "appIconColor": "#031840",
           "signatures": null,
@@ -3070,7 +3070,7 @@
         {
           "packageName": "com.foxnews.android",
           "name": "Fox News",
-          "description": "The Android TV app. Patch the Android TV build: version code 2026101618 for 5.6.0.",
+          "description": "The Android TV app. Patch the Android TV build, not the phone build.",
           "apkFileType": "APKM",
           "appIconColor": "#003366",
           "signatures": null,
@@ -3181,7 +3181,7 @@
         {
           "packageName": "com.abc.abcnews",
           "name": "ABC News",
-          "description": "The Android TV app. Patch the Android TV build: version code 53550563 for 11.12.0.",
+          "description": "The Android TV app. Patch the Android TV build, not the phone build.",
           "apkFileType": "APKM",
           "appIconColor": "#0A0A0A",
           "signatures": null,
@@ -3288,7 +3288,7 @@
         {
           "packageName": "air.com.vudu.air.DownloaderTablet",
           "name": "Fandango at Home",
-          "description": "The Android TV app, formerly Vudu. Patch the Android TV build: version code 179219068 for 10.20.a016.",
+          "description": "The Android TV app, formerly Vudu. Patch the Android TV build, not the phone build.",
           "apkFileType": "APKM",
           "appIconColor": "#3D7CF4",
           "signatures": null,
@@ -3351,7 +3351,7 @@
         {
           "packageName": "com.fox.fts.android",
           "name": "Fox Local",
-          "description": "The Android TV app. Patch the Android TV build: version code 202610272 for 2.18.1.",
+          "description": "The Android TV app. Patch the Android TV build, not the phone build.",
           "apkFileType": "APKM",
           "appIconColor": "#031840",
           "signatures": null,
@@ -3419,7 +3419,7 @@
         {
           "packageName": "com.foxnews.android",
           "name": "Fox News",
-          "description": "The Android TV app. Patch the Android TV build: version code 2026101618 for 5.6.0.",
+          "description": "The Android TV app. Patch the Android TV build, not the phone build.",
           "apkFileType": "APKM",
           "appIconColor": "#003366",
           "signatures": null,
@@ -3451,7 +3451,7 @@
         {
           "packageName": "com.moviesanywhere.goo",
           "name": "Movies Anywhere",
-          "description": "The Android TV app. Patch the Android TV build: version code 46063572 for 1.33.0-tv.",
+          "description": "The Android TV app. Patch the Android TV build, not the phone build.",
           "apkFileType": "APKM",
           "appIconColor": "#5A2D82",
           "signatures": null,
@@ -3725,7 +3725,7 @@
         {
           "packageName": "com.nbcnews.msnbc.mobile",
           "name": "MS NOW",
-          "description": "The Android TV app. Patch the Android TV build: version code 220050 for 7.10.2.",
+          "description": "The Android TV app. Patch the Android TV build, not the phone build.",
           "apkFileType": "APKM",
           "appIconColor": "#0A2240",
           "signatures": null,
@@ -3994,7 +3994,7 @@
         {
           "packageName": "com.disney.disneyplus",
           "name": "Disney+",
-          "description": "The Disney+ app. Patch the build with version code 1793662190.",
+          "description": "The Disney+ app for Android TV. Patch the Android TV build, not the phone build.",
           "apkFileType": "APKM",
           "appIconColor": "#113CCF",
           "signatures": null,
@@ -4064,7 +4064,7 @@
               },
               "isExperimental": false,
               "minSdk": null,
-              "description": "Amazon Appstore build, for Fire TV"
+              "description": null
             },
             {
               "version": "17.4.0",
@@ -4293,7 +4293,7 @@
         {
           "packageName": "com.bydeluxe.d3.android.program.starz",
           "name": "Starz",
-          "description": "The Starz app. Patch the Android TV build: version code 9511 for 6.12.1, or 9510 for 6.12.0.",
+          "description": "The Starz app for Android TV. Its version codes start with 9, and the phone app's start with 4.",
           "apkFileType": "APKM",
           "appIconColor": "#000000",
           "signatures": null,
@@ -4987,7 +4987,7 @@
         {
           "packageName": "com.abc.abcnews",
           "name": "ABC News",
-          "description": "The Android TV app. Patch the Android TV build: version code 53550563 for 11.12.0.",
+          "description": "The Android TV app. Patch the Android TV build, not the phone build.",
           "apkFileType": "APKM",
           "appIconColor": "#0A0A0A",
           "signatures": null,
@@ -5368,7 +5368,7 @@
         {
           "packageName": "air.com.vudu.air.DownloaderTablet",
           "name": "Fandango at Home",
-          "description": "The Android TV app, formerly Vudu. Patch the Android TV build: version code 179219068 for 10.20.a016.",
+          "description": "The Android TV app, formerly Vudu. Patch the Android TV build, not the phone build.",
           "apkFileType": "APKM",
           "appIconColor": "#3D7CF4",
           "signatures": null,
@@ -5487,7 +5487,7 @@
               },
               "isExperimental": false,
               "minSdk": null,
-              "description": "Amazon Appstore build, for Fire TV"
+              "description": null
             },
             {
               "version": "17.4.0",
@@ -5649,7 +5649,7 @@
         {
           "packageName": "com.fox.fts.android",
           "name": "Fox Local",
-          "description": "The Android TV app. Patch the Android TV build: version code 202610272 for 2.18.1.",
+          "description": "The Android TV app. Patch the Android TV build, not the phone build.",
           "apkFileType": "APKM",
           "appIconColor": "#031840",
           "signatures": null,
@@ -5717,7 +5717,7 @@
         {
           "packageName": "com.foxnews.android",
           "name": "Fox News",
-          "description": "The Android TV app. Patch the Android TV build: version code 2026101618 for 5.6.0.",
+          "description": "The Android TV app. Patch the Android TV build, not the phone build.",
           "apkFileType": "APKM",
           "appIconColor": "#003366",
           "signatures": null,
@@ -6039,7 +6039,7 @@
         {
           "packageName": "com.abc.abcnews",
           "name": "ABC News",
-          "description": "The Android TV app. Patch the Android TV build: version code 53550563 for 11.12.0.",
+          "description": "The Android TV app. Patch the Android TV build, not the phone build.",
           "apkFileType": "APKM",
           "appIconColor": "#0A0A0A",
           "signatures": null,
@@ -6147,7 +6147,7 @@
         {
           "packageName": "com.disney.disneyplus",
           "name": "Disney+",
-          "description": "The Disney+ app. Patch the build with version code 1793662190.",
+          "description": "The Disney+ app for Android TV. Patch the Android TV build, not the phone build.",
           "apkFileType": "APKM",
           "appIconColor": "#113CCF",
           "signatures": null,
@@ -6249,7 +6249,7 @@
         {
           "packageName": "com.foxnews.android",
           "name": "Fox News",
-          "description": "The Android TV app. Patch the Android TV build: version code 2026101618 for 5.6.0.",
+          "description": "The Android TV app. Patch the Android TV build, not the phone build.",
           "apkFileType": "APKM",
           "appIconColor": "#003366",
           "signatures": null,
@@ -6561,7 +6561,7 @@
         {
           "packageName": "com.cnbc.client",
           "name": "CNBC",
-          "description": "The Android TV app. Patch the Android TV build: version code 15050 for 7.10.0.",
+          "description": "The Android TV app. Patch the Android TV build, not the phone build.",
           "apkFileType": "APKM",
           "appIconColor": "#005594",
           "signatures": null,
@@ -6584,7 +6584,7 @@
         {
           "packageName": "com.zumobi.msnbc",
           "name": "NBC News",
-          "description": "The Android TV app. Patch the Android TV build: version code 1720220050 for 7.9.1.",
+          "description": "The Android TV app. Patch the Android TV build, not the phone build.",
           "apkFileType": "APKM",
           "appIconColor": "#0A0A0A",
           "signatures": null,
@@ -6607,7 +6607,7 @@
         {
           "packageName": "com.nbcnews.msnbc.mobile",
           "name": "MS NOW",
-          "description": "The Android TV app. Patch the Android TV build: version code 220050 for 7.10.2.",
+          "description": "The Android TV app. Patch the Android TV build, not the phone build.",
           "apkFileType": "APKM",
           "appIconColor": "#0A2240",
           "signatures": null,
@@ -6886,7 +6886,7 @@
               },
               "isExperimental": false,
               "minSdk": null,
-              "description": "Amazon Appstore build, for Fire TV"
+              "description": null
             },
             {
               "version": "17.4.0",
@@ -7246,7 +7246,7 @@
         {
           "packageName": "com.disney.disneyplus",
           "name": "Disney+",
-          "description": "The Disney+ app. Patch the build with version code 1793662190.",
+          "description": "The Disney+ app for Android TV. Patch the Android TV build, not the phone build.",
           "apkFileType": "APKM",
           "appIconColor": "#113CCF",
           "signatures": null,
@@ -7325,7 +7325,7 @@
               },
               "isExperimental": false,
               "minSdk": null,
-              "description": "Amazon Appstore build, for Fire TV"
+              "description": null
             },
             {
               "version": "17.4.0",
@@ -7474,7 +7474,7 @@
         {
           "packageName": "com.bydeluxe.d3.android.program.starz",
           "name": "Starz",
-          "description": "The Starz app. Patch the Android TV build: version code 9511 for 6.12.1, or 9510 for 6.12.0.",
+          "description": "The Starz app for Android TV. Its version codes start with 9, and the phone app's start with 4.",
           "apkFileType": "APKM",
           "appIconColor": "#000000",
           "signatures": null,
@@ -7697,7 +7697,7 @@
         {
           "packageName": "com.nbcnews.msnbc.mobile",
           "name": "MS NOW",
-          "description": "The Android TV app. Patch the Android TV build: version code 220050 for 7.10.2.",
+          "description": "The Android TV app. Patch the Android TV build, not the phone build.",
           "apkFileType": "APKM",
           "appIconColor": "#0A2240",
           "signatures": null,
