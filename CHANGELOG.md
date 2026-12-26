@@ -1,3 +1,10 @@
+# [1.4.0-dev.1](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.3.0...v1.4.0-dev.1) (2026-12-26)
+
+
+### Features
+
+* **release:** Begin the 1.4.0 dev line ([f54ffc5](https://github.com/semicoloncolonel/tv-stream-patches/commit/f54ffc5b5fff5ceb1fa778604a8b2c9995847bb3))
+
 ## [1.3.0](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.2.2...v1.3.0) (2026-12-26)
 
 This release adds AMC+, for 32 apps in total. It also adds new patches for Tubi, Prime Video, and Peacock, and updates 20 apps to newer versions.
