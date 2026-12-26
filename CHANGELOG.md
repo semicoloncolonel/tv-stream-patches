@@ -1,67 +1,46 @@
-# [1.3.0](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.2.2...v1.3.0) (2026-12-26)
+## [1.3.0](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.2.2...v1.3.0) (2026-12-26)
 
+This release adds AMC+, for 32 apps in total. It also adds new patches for Tubi, Prime Video, and Peacock, and updates 20 apps to newer versions.
 
-### Bug Fixes
+Patches marked *off by default* must be turned on in Morphe Manager. *Experimental* means not yet confirmed on every device.
 
-* **AMC+:** Refuse a base.apk alone for Disable auto-updates too ([2f27ba2](https://github.com/semicoloncolonel/tv-stream-patches/commit/2f27ba24a391b220fb50c499273637a764cd99e9))
-* **Apple TV:** Do not skip closing credits as an intro ([8a65616](https://github.com/semicoloncolonel/tv-stream-patches/commit/8a656161817ba30a18dd24cfd2e7fcc53b902a54))
-* **Apple TV:** Skip promos, recaps, and intros in every language ([9bf282e](https://github.com/semicoloncolonel/tv-stream-patches/commit/9bf282ef79d9609fcbb3cf30d1ce85081ae1ee30))
-* **ci:** Pin semantic-release to 25, and restore the bug report form ([8a99eeb](https://github.com/semicoloncolonel/tv-stream-patches/commit/8a99eeb19bf6e49c7f24e55b3a95b7553d56cb1e))
-* **Fox Local:** Support Fox Local (Android TV) 2.19.3 in Opt out of data sale & sharing ([10eb177](https://github.com/semicoloncolonel/tv-stream-patches/commit/10eb1778bfc2b343f1f55eab2e3dbaf446e911a3))
-* Keep links to the phone source on its current name ([d9f0b41](https://github.com/semicoloncolonel/tv-stream-patches/commit/d9f0b4114538ca879f5a0f548e99df18562d36dc))
-* Mark the versions tested for 1.2.2 as stable on dev ([49c0780](https://github.com/semicoloncolonel/tv-stream-patches/commit/49c0780d8c6768ba06e7e5c2aa5cf87701fefd4c))
-* **Mask live ad breaks:** Keep the cover from staying up after a short break ([ac2a7ab](https://github.com/semicoloncolonel/tv-stream-patches/commit/ac2a7abc6d6543229b0cfcc42128618f7412c929))
-* **nbcuott:** Find the MPD start tag without a slow pattern ([b57ae57](https://github.com/semicoloncolonel/tv-stream-patches/commit/b57ae57ca4e4472dbef0224c32eb3ccaf15c99a1))
-* **Pairip:** Skip the license check on devices without the Play Store ([fccea37](https://github.com/semicoloncolonel/tv-stream-patches/commit/fccea370c87a7ce68e29f08b3b1c57de526f09fb)), closes [#60](https://github.com/semicoloncolonel/tv-stream-patches/issues/60)
-* **Plex:** Offer 2026.24.0 only on Android 12L and later ([9927fdf](https://github.com/semicoloncolonel/tv-stream-patches/commit/9927fdfc13798ca0fbd9516178f4a899174d35b4))
-* **Plex:** Read Hermes bytecode version 99 ([bf77beb](https://github.com/semicoloncolonel/tv-stream-patches/commit/bf77beb6e919e277f60018ec9302b7ee9a04af9f))
-* **Plex:** Support Plex 2026.23.0 ([cf9f721](https://github.com/semicoloncolonel/tv-stream-patches/commit/cf9f7213882dc51157068662f50c71ac52b5e440)), closes [#12](https://github.com/semicoloncolonel/tv-stream-patches/issues/12)
-* **Plex:** Support Plex 2026.23.1 ([d909bf4](https://github.com/semicoloncolonel/tv-stream-patches/commit/d909bf445dcc083999e49156f6d88d24e75b733a))
-* **Plex:** Support Plex 2026.24.0 on the dev line ([b46e867](https://github.com/semicoloncolonel/tv-stream-patches/commit/b46e867e84e053d7e47283eab44ff4d6dec1c365)), closes [#74](https://github.com/semicoloncolonel/tv-stream-patches/issues/74)
-* **Pluto TV:** Support the Amazon Appstore build 17.6.0 for Fire TV ([36ef71d](https://github.com/semicoloncolonel/tv-stream-patches/commit/36ef71d07ee0796173fb3edecac5d9f145b1f1f1)), closes [#108](https://github.com/semicoloncolonel/tv-stream-patches/issues/108)
-* **Prime Video:** Use updated skip times while a title plays ([da776a2](https://github.com/semicoloncolonel/tv-stream-patches/commit/da776a2d1b7017476522bbccf29f63a3c7f43559))
-* Support ABC News 11.14.0, Tubi 10.50.5001, and AMC+ 2.2.0 ([fe53ab8](https://github.com/semicoloncolonel/tv-stream-patches/commit/fe53ab857eb33eaf25c20b6250589827a034ef17))
-* testing Apple TV (Android TV) 17.0.5, HBO Max (Android TV) 22.2.0.77 ([1156cc5](https://github.com/semicoloncolonel/tv-stream-patches/commit/1156cc535fe7de187e066bbcfa3517b6d9301795))
-* testing CNN (Android TV) 26.11.0, Fox One (Android TV) 1.23.0, NFL (Android TV) 18.30.0 ([cdb9706](https://github.com/semicoloncolonel/tv-stream-patches/commit/cdb9706d7f8c325e0108a5197f08a9b97806f607))
-* testing Disney+ (Android TV) 26.22.0+rc3-2026.12.02 ([3787e85](https://github.com/semicoloncolonel/tv-stream-patches/commit/3787e8593728b11443805821ef9caec720b3f7da))
-* testing Disney+ (Android TV) 26.23.1+rc1-2026.12.17 ([ae42fe7](https://github.com/semicoloncolonel/tv-stream-patches/commit/ae42fe719b3abaa330505620070ceea84bc46bcd))
-* testing ESPN (Android TV) 6.14.0 ([c1f97c2](https://github.com/semicoloncolonel/tv-stream-patches/commit/c1f97c28c1253b9f4da988d58f6c78c5be5c0617))
-* testing Fandango at Home (Android TV) 10.21.a012, Fox Local (Android TV) 2.19.2 ([63136d2](https://github.com/semicoloncolonel/tv-stream-patches/commit/63136d2229d490e1b636d7759350bbc1dfb908eb))
-* testing Fox One (Android TV) 1.22.0, JustWatch (Android TV) 26.48.2 ([f8bcbbb](https://github.com/semicoloncolonel/tv-stream-patches/commit/f8bcbbb7e8012cb7048e3458dbe15fa46ad39073))
-* testing HBO Max (Android TV) 22.2.0.77 ([790ab5c](https://github.com/semicoloncolonel/tv-stream-patches/commit/790ab5c26363c8998f56c6090275d1bed29d59af))
-* testing JustWatch (Android TV) 26.48.9, NBA (Android TV) 1.5.0.20261130160807 ([8ca0049](https://github.com/semicoloncolonel/tv-stream-patches/commit/8ca00497f1c911ce9c43144a72c6dfa9f1a98a5c))
-* testing JustWatch (Android TV) 26.49.8, NBA (Android TV) 1.6.0.20261209170255, Starz (Android TV) 6.12.4 ([8cd7484](https://github.com/semicoloncolonel/tv-stream-patches/commit/8cd74847d0249fe8e5a60d4bc3ed9bf39fe9f06f))
-* testing MGM+ (Android TV) 244.0.2026244001 ([1635597](https://github.com/semicoloncolonel/tv-stream-patches/commit/16355970cb32f75ab410eddded8414e85c6eada1))
-* testing MLB (Android TV) 26.22.0.23 ([dd74eca](https://github.com/semicoloncolonel/tv-stream-patches/commit/dd74ecaf2179b26913b50641227687e288ad54e6))
-* testing PBS (Android TV) 5.28.0 ([2871cfb](https://github.com/semicoloncolonel/tv-stream-patches/commit/2871cfb21e5c92c821914de43a984190e012044f))
-* testing Starz (Android TV) 6.12.3, Tubi (Android TV) 10.48.5000 ([cf28c40](https://github.com/semicoloncolonel/tv-stream-patches/commit/cf28c4032a136fb8c9b915963e830ab7eccc3c93))
-* testing The Roku Channel (Android TV) 2.0.94 ([a212bd2](https://github.com/semicoloncolonel/tv-stream-patches/commit/a212bd2bc8064dcd9951b7d5c50de6126096a2cc))
-* testing YouTube TV (Android TV) 8.07.301 ([d7b0c98](https://github.com/semicoloncolonel/tv-stream-patches/commit/d7b0c98e84c240a6a99ee2bf117b22d1e7db53e5))
-* testing YouTube TV (Android TV) 8.07.302 ([fd5bfc0](https://github.com/semicoloncolonel/tv-stream-patches/commit/fd5bfc0ddba3817fe1919cd3580ca2e920e41389))
-* **The Roku Channel:** Mark the privacy patches experimental ([3f6f683](https://github.com/semicoloncolonel/tv-stream-patches/commit/3f6f683b8afa1e35a94822c798a4920ba7881a76))
-* **Tubi:** correct the Android TV build version codes ([ab45667](https://github.com/semicoloncolonel/tv-stream-patches/commit/ab456675ce5d1fde513bb06b4248648ef0e67435))
-* **Tubi:** restore the correct Android TV version codes ([b880770](https://github.com/semicoloncolonel/tv-stream-patches/commit/b8807703071c6231031c1786a37f10f88c605d6f)), closes [#37](https://github.com/semicoloncolonel/tv-stream-patches/issues/37)
-* **Tubi:** Stop the Google account picker from opening ([d0df6bb](https://github.com/semicoloncolonel/tv-stream-patches/commit/d0df6bb94c4d9ad7cd36b2e0a71c786fc87f5adb))
-* **Tubi:** Support Tubi 10.49.5000 in Remove social sign-in ([8370608](https://github.com/semicoloncolonel/tv-stream-patches/commit/8370608cf72d3389c227315b038e382139ab52de))
+### Before you update
 
+- **The project has a new name.** TV Morphe Patches is now TV Stream Patches. Links to the old name still work.
+- **YT TV+ installs as a new app.** Uninstall the old copy, install the new one, and sign in again with the code at [tv.youtube.com/start](https://tv.youtube.com/start).
+- **Hide device identifiers** is now one patch for any app, instead of a separate patch in each app. It is still off by default. If you use it, select it again before you patch.
 
-### Features
+### New app
 
-* Add an experimental Hide video quality survey patch for Tubi ([607e58b](https://github.com/semicoloncolonel/tv-stream-patches/commit/607e58b02db0696873b8e3ca4935108dd2803948))
-* Add an experimental Mask live ad breaks patch for Tubi ([391351c](https://github.com/semicoloncolonel/tv-stream-patches/commit/391351c3e74537560626ad2c18c61506ce9337e1))
-* Add an experimental Skip launch video patch for Tubi ([387f4ee](https://github.com/semicoloncolonel/tv-stream-patches/commit/387f4eeaeba81d156c27d596cf1969cc8292c078))
-* **AMC+:** Add the Android TV app with Skip ads and Block analytics ([138bad6](https://github.com/semicoloncolonel/tv-stream-patches/commit/138bad6bb972d55de55240bfdb0e08c522cdc3a5))
-* **ci:** Check the community requests feed for supported apps ([eb689a5](https://github.com/semicoloncolonel/tv-stream-patches/commit/eb689a5255a1587d68395bfcc44ff1218850942f))
-* Offer Hide device identifiers for every app ([4a2a9a5](https://github.com/semicoloncolonel/tv-stream-patches/commit/4a2a9a5ff66bfd34eb67feb051971925b918b221))
-* **Peacock:** Add Disable Play Integrity check ([04bb0bf](https://github.com/semicoloncolonel/tv-stream-patches/commit/04bb0bf6f40c39f3124af704d97de5543fc03b1d))
-* **Prime Video:** Add Auto-skip for recaps and intros ([6753bc4](https://github.com/semicoloncolonel/tv-stream-patches/commit/6753bc44065d441deafc5d0740599e556b0418ca))
-* **Prime Video:** Support 6.24.15 ([02be7fd](https://github.com/semicoloncolonel/tv-stream-patches/commit/02be7fdc1a7d2c5ec787a92181bbf720dad1a89d))
-* **Rakuten TV:** Add the Android TV app with Skip ads ([e18a3ef](https://github.com/semicoloncolonel/tv-stream-patches/commit/e18a3ef1f5682b241f17c83b51b6f144d0c72fc9)), closes [#34](https://github.com/semicoloncolonel/tv-stream-patches/issues/34)
-* **release:** Begin the 1.3.0 dev line ([c741b1f](https://github.com/semicoloncolonel/tv-stream-patches/commit/c741b1f1ae1a9c7b5eb5b69a838471137eefbfee))
-* Rename the project to TV Stream Patches ([8de5117](https://github.com/semicoloncolonel/tv-stream-patches/commit/8de5117594da144a047950ec0c799468f7e443a1))
-* **Tubi:** Mask ad breaks on live channels in the web player ([8d3c5b8](https://github.com/semicoloncolonel/tv-stream-patches/commit/8d3c5b8898f914ef8e0e9baeea3e8e89d0ab9259))
-* **Zattoo:** Add Block analytics & tracking and Hide device identifiers ([278f5c2](https://github.com/semicoloncolonel/tv-stream-patches/commit/278f5c25d50d02130daf280b9c32bfd969517cf9)), closes [#53](https://github.com/semicoloncolonel/tv-stream-patches/issues/53)
-* **Zattoo:** Add the Android TV app with Skip ads ([44f88c7](https://github.com/semicoloncolonel/tv-stream-patches/commit/44f88c723e7098419a9f4becae317c10d05ce0cc)), closes [#53](https://github.com/semicoloncolonel/tv-stream-patches/issues/53)
+- **AMC+:** Disable over-the-air updates, Skip ads (experimental). Off by default: Block analytics & tracking (experimental), Disable auto-updates. Skip ads has not been tested on a plan with ads. Subscribe in the official app or on the AMC+ website first, because purchases do not work in a patched app. Patch the full `.apkm` bundle, not a single `.apk`.
+
+### New patches
+
+- **Peacock:** Disable Play Integrity check stops an error screen that Peacock could show in a patched app.
+- **Prime Video:** Auto-skip (experimental, off by default) skips recaps and intros. Choose which in its options.
+- **Tubi:** Three experimental patches, all off by default:
+  - Mask live ad breaks covers live ad breaks with a "We'll be right back!" screen and mutes them.
+  - Skip launch video opens the app without the animated logo and its sound.
+  - Hide video quality survey stops the "How is your video quality?" question during live channels.
+
+### Improvements
+
+- **Apple TV:** Auto-skip works in every language the app supports, not only English.
+- **Fox One** and **The Roku Channel:** Disable Pairip license check works on devices without the Play Store, such as a Fire TV.
+- **Pluto TV:** On a Fire TV, patch the Amazon Appstore build, 17.6.0, so that Continue Watching saves your place.
+- **Prime Video:** Both of the ways Skip ads removes ads work again on 32-bit devices, which include most Android TV devices.
+- **Tubi:** Remove social sign-in also stops the Google account picker from opening.
+
+### Newer app versions
+
+The earlier versions are still supported.
+
+<details>
+<summary>20 apps now have patches for a newer version</summary>
+
+ABC News 11.14.0 · Apple TV 17.0.5 · CNN 26.11.0 · Disney+ 26.23.1+rc1-2026.12.17 · ESPN 6.14.0 · Fandango at Home 10.21.a012 · Fox Local 2.19.3 · Fox One 1.23.0 · HBO Max 22.2.0.77 · JustWatch 26.49.8 · MGM+ 244.0.2026244001 · NBA 1.6.0.20261209170255 · NFL 18.30.0 · PBS 5.28.0 · Plex 2026.24.0 (Android 12L or later) and 2026.23.1 · Pluto TV 17.6.0 (Amazon Appstore build) · Prime Video 6.24.15 · Starz 6.12.4 · Tubi 10.50.5001 · YT TV+ 8.07.302
+
+</details>
 
 ## [1.2.2](https://github.com/semicoloncolonel/tv-morphe-patches/compare/v1.2.1...v1.2.2) (2026-12-05)
 
