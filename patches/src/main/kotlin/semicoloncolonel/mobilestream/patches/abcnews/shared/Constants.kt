@@ -12,7 +12,7 @@ object Constants {
     val COMPATIBILITY = Compatibility(
         name = "ABC News",
         packageName = "com.abc.abcnews",
-        description = "The Android TV app. Patch the Android TV build: version code 53550563 for 11.12.0.",
+        description = "The Android TV app. Patch the Android TV build, not the phone build.",
         apkFileType = ApkFileType.APKM,
         appIconColor = 0x0A0A0A,
         targets = listOf(
