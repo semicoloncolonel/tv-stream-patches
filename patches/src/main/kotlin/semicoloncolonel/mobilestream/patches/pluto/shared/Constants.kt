@@ -4,7 +4,6 @@ import app.morphe.patcher.patch.ApkFileType
 import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.FormFactor
-import semicoloncolonel.mobilestream.patches.shared.misc.devTarget
 
 object Constants {
     val COMPATIBILITY = Compatibility(
@@ -14,7 +13,7 @@ object Constants {
         apkFileType = ApkFileType.APKM,
         appIconColor = 0xB8B004,
         targets = listOf(
-            devTarget(
+            AppTarget(
                 "17.6.0",
                 versionCode = 520001075,
                 description = "Amazon Appstore build, for Fire TV",
