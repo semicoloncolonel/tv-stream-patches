@@ -1,3 +1,11 @@
+## [1.3.1](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.3.0...v1.3.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* Correct the app descriptions that named an old version code ([fcfdb1b](https://github.com/semicoloncolonel/tv-stream-patches/commit/fcfdb1bbcdb2fa9f9d9d5c0baefaf6fade0f948d))
+* **Pluto TV:** List 17.6.0 for Android TV as well as Fire TV ([e0bd2c3](https://github.com/semicoloncolonel/tv-stream-patches/commit/e0bd2c3dff6d3ce45d4c67a28f5149dacfa873c6))
+
 ## [1.3.0](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.2.2...v1.3.0) (2026-12-26)
 
 This release adds AMC+, for 32 apps in total. It also adds new patches for Tubi, Prime Video, and Peacock, and updates 20 apps to newer versions.
