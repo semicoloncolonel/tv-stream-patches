@@ -11,19 +11,21 @@ Each row is a patch, the Android TV apps it is for, and what it does. Morphe Man
 | Block analytics & tracking | Apple TV (off by default) | Reduces Apple's usage metrics and stops playback reports. The app also stops downloading updates to its screens between app updates. |
 | Block analytics & tracking | ABC News (off by default), AMC+ (off by default), CBS News (off by default), Disney+ (off by default), ESPN (off by default), Fandango at Home (off by default), Fox Local (off by default), Fox News (off by default), Fox One (off by default), HBO Max (off by default), JustWatch (off by default), MGM+ (off by default), Movies Anywhere (off by default), NBA (off by default), NFL (off by default), PBS (off by default), Peacock (off by default), Plex (off by default), Pluto TV (off by default), Starz (off by default), Tubi (off by default) | Stops the app's analytics, ad measurement, and marketing services. |
 | Block analytics & tracking | MLB (off by default) | Stops the app's analytics and audience-measurement services. |
-| Block analytics & tracking | NewsNation (off by default) | Stops the apps' analytics, attribution, and audience-measurement services. |
+| Block analytics & tracking | NewsNation (off by default) | Stops the app's analytics, attribution, and audience-measurement services. |
 | Block analytics & tracking | CNBC (off by default), MS NOW (off by default), NBC News (off by default) | Stops the analytics, audience-measurement, and attribution services in the app and in the web pages it shows. A blocked request gets an empty answer, so the pages keep working. |
 | Block analytics & tracking | CNN (off by default), The Roku Channel (experimental, off by default) | Stops the analytics and audience-measurement services in the app's web pages. |
 | Block analytics & tracking | Zattoo (experimental, off by default) | Stops the app's analytics, crash reporting, marketing, and ad event services. |
-| Block analytics & tracking (experimental) | Hulu (off by default) | Blocks the app's analytics and tracking requests (Hulu telemetry, Conviva, and Adobe) through an in-process native hook, with no root. Functional traffic is untouched. |
+| Block analytics & tracking (experimental) | Hulu (off by default) | Blocks Hulu's own analytics, Conviva, and Adobe. |
+| Disable AI | MGM+ (off by default) | Turns off the MGM+ AI chat assistant, its prompts, and the AI-picks rows. |
 | Disable auto-updates | ABC News (off by default), AMC+ (off by default), CBS News (off by default), CNBC (off by default), CNN (off by default), Disney+ (off by default), ESPN (off by default), Fandango at Home (off by default), Fox Local (off by default), Fox News (off by default), Fox One (off by default), HBO Max (off by default), JustWatch (off by default), MGM+ (off by default), MLB (off by default), Movies Anywhere (off by default), MS NOW (off by default), NBA (off by default), NBC News (off by default), NewsNation (off by default), NFL (off by default), PBS (off by default), Peacock (off by default), Pluto TV (off by default), Starz (off by default), Tubi (off by default) | Stops the Play Store from replacing the patched app with the official version. |
-| Disable over-the-air updates | AMC+ | Keeps the app on the code that shipped in the APK, so the server cannot replace it with a downloaded update that could undo the other patches. |
-| Disable MGM+ AI | MGM+ (off by default) | Turns off the MGM+ AI chat assistant, its prompts, and the AI-picks rows. |
+| Disable over-the-air updates | AMC+ | Stops AMC+ from downloading updates that could undo the other patches. |
 | Disable Pairip license check | Fox One, The Roku Channel | Lets the patched app start by skipping Google's Pairip license check, including on devices without the Play Store, such as Fire TV. |
 | Disable Play Integrity check | Peacock | Stops the app from checking the patched install with Google Play Integrity, so it cannot show an error screen for it. |
 | Force highest quality | Fandango at Home (off by default), Movies Anywhere (off by default) | Plays the highest quality your device and plan allow, instead of lowering it to match the measured connection speed. Its options: **Highest bitrate**, on by default, keeps each title at its highest bitrate. **4K on any display**, off by default, offers the 4K editions when the TV output is set below 4K. The device still needs Widevine L1 and HDCP 2.2, and the app's server can still limit the quality for a title or plan. Experimental: turn it off if videos buffer. |
-| Force highest quality | Prime Video (off by default) | Reports every video quality as fully supported, so the app streams the highest available. Experimental: can stutter or fail on a device that cannot decode the top quality. |
+| Force highest quality | Prime Video (off by default) | Streams the highest quality available. Experimental: videos can stutter or fail on a device that cannot decode it. |
 | Force highest quality | ABC News (off by default), CBS News (off by default), Fox Local (off by default), Fox News (off by default) | Plays the highest quality the stream offers, instead of lowering it to match the measured connection speed. On CBS News, its Ignore device limits option, on by default, also ignores the bitrate and resolution limits CBS can set for a device model. Experimental: turn it off if videos buffer. |
+| Force highest quality | Tubi | Plays the highest-resolution version of each title and live channel, at its highest bitrate. Turn it off if videos buffer. |
+| Force highest quality | HBO Max (off by default) | Plays the video resolution you choose instead of letting the app pick one. Videos can buffer if your connection is too slow for it. |
 | GmsCore support | JustWatch (off by default) | Signs in with Google through MicroG instead of Google Play services. It uses [MicroG 8](https://github.com/MorpheApp/MicroG-RE/releases/latest) or newer by default. The MicroG version option switches to MicroG 7 or ReVanced GmsCore. |
 | Hide "Are you still watching?" | CBS News | Stops the "Are you still watching?" prompt from pausing long viewing sessions. |
 | Hide betting odds | MLB (off by default) | Removes the betting-odds banner from the scores screen. |
@@ -35,12 +37,11 @@ Each row is a patch, the Android TV apps it is for, and what it does. Morphe Man
 | Hide sign-in prompts | Tubi | Stops the app from asking you to sign in when you pause or leave a title. |
 | Hide sponsored content | Plex | Removes sponsored titles and promotion cards from the home screen and rows. |
 | Hide sponsored titles | JustWatch | Removes JustWatch's own sponsored title cards and sponsored trailers before videos. |
-| Hide unavailable titles | JustWatch (off by default) | Hides Watchlist titles that are not on the services you picked. With All picked, hides titles that no service offers, except unreleased titles. |
-| Hide update prompt | ABC News | Stops the app from asking for, or requiring, an update from Google Play. A required update would otherwise lock out the patched version. |
+| Hide unavailable titles | JustWatch (off by default) | Hides Watchlist titles that are not on the services you picked. With All picked, hides released titles that no service offers. |
+| Hide update prompts | ABC News | Stops the app from asking for, or requiring, an update from Google Play. A required update would otherwise lock out the patched version. |
 | Hide update prompts | Tubi | Stops the app from asking you to update. A patched app cannot be updated through Google Play. |
 | Hide video quality survey | Tubi (experimental, off by default) | Stops the "How is your video quality?" question during live channels. |
 | Hide watched titles | JustWatch (off by default) | Hides movies you marked as seen and shows you are caught up on from the Watchlist. |
-| Highest quality | Tubi | Plays the highest-resolution version of each title and live channel, at its highest bitrate. Turn it off if videos buffer. |
 | Mask ads | Fandango at Home | Covers the ads in free titles with a "We'll be right back!" screen and mutes them. Fandango streams a free title only after its ads play, so the ads cannot be removed. Its Show it in your language option, experimental and off by default, shows the cover in your device's language when it is Arabic, Chinese, French, German, Greek, Italian, Korean, Portuguese, Russian, Spanish, Tagalog, or Vietnamese; other languages show English. |
 | Mask live ad breaks | MLB (off by default) | Covers live gambling-ad breaks with a notice. Its Show it in your language option, experimental and off by default, shows the cover in your device's language when it is Arabic, Chinese, French, German, Greek, Italian, Korean, Portuguese, Russian, Spanish, Tagalog, or Vietnamese; other languages show English. |
 | Mask live ad breaks | Pluto TV, Tubi (experimental, off by default) | Covers live ad breaks with a "We'll be right back!" screen and mutes them. Its Show it in your language option, experimental and off by default, shows the cover in your device's language when it is Arabic, Chinese, French, German, Greek, Italian, Korean, Portuguese, Russian, Spanish, Tagalog, or Vietnamese; other languages show English. |
@@ -49,10 +50,7 @@ Each row is a patch, the Android TV apps it is for, and what it does. Morphe Man
 | Remove social sign-in | Tubi | Removes the Continue with Google sign-in option and stops the Google account picker from opening. |
 | Show release times | Apple TV | Shows the day and time in your time zone when an upcoming episode or title is released. |
 | Skip ads | Disney+, ESPN | Removes pre-roll, mid-roll, and pause ads. |
-| Skip ads (experimental) | ABC News | Removes the ads in on-demand videos and the ads shown when a video is paused. Its Mask live ad breaks option, on by default, covers live ad breaks with a "We'll be right back!" screen and mutes them. |
-| Skip ads (experimental) | CBS News (off by default) | Removes the ads before on-demand videos and local station streams. Its Mask live ad breaks option, on by default, covers the ad breaks Google inserts into CBS News 24/7 and mutes them. |
 | Skip ads | Fox One | Removes the ads in on-demand videos and the limits on skipping live TV breaks. |
-| Skip ads (experimental) | Fox News | Removes the video ads and pause ads in on-demand videos, and the targeted ads that replace part of a live channel's breaks. The commercials in the channel's own broadcast still play. |
 | Skip ads | HBO Max | Blocks HBO Max's ad servers, so videos play without ads. |
 | Skip ads | MLB | Removes the ads before on-demand videos. |
 | Skip ads | CNBC, MS NOW, NBC News | Removes the ads in on-demand clips. On CNBC and MS NOW, clips play from the network's own video server instead of the ad server's copy. On NBC News, the preroll request gets an empty answer. Ads in the live stream still play. |
@@ -64,20 +62,22 @@ Each row is a patch, the Android TV apps it is for, and what it does. Morphe Man
 | Skip ads | Plex | Stops on-demand titles from requesting video ads and pause ads. |
 | Skip ads | Pluto TV | Removes the ads, ad markers, and pause ads from on-demand videos. |
 | Skip ads | Prime Video | Removes the ads in Android TV titles. Ads in live channels still play. |
+| Skip ads | The Roku Channel | Removes the bumper, pre-roll, and mid-roll ads from on-demand videos. |
+| Skip ads | Tubi | Removes the ads in videos, including ad breaks and image pause ads. |
+| Skip ads | YouTube TV | Removes the ads YouTube adds to on-demand videos and recordings, and ad tracking. Commercials in live broadcasts still play. Needs version 4.01.03 on Android 12 or later. Not yet tested on a device. |
+| Skip ads (experimental) | ABC News | Removes the ads in on-demand videos and the ads shown when a video is paused. Its Mask live ad breaks option, on by default, covers live ad breaks with a "We'll be right back!" screen and mutes them. |
+| Skip ads (experimental) | CBS News (off by default) | Removes the ads before on-demand videos and local station streams. Its Mask live ad breaks option, on by default, covers the ad breaks Google inserts into CBS News 24/7 and mutes them. |
+| Skip ads (experimental) | Fox News | Removes the video ads and pause ads in on-demand videos, and the targeted ads that replace part of a live channel's breaks. The commercials in the channel's own broadcast still play. |
 | Skip ads (experimental) | AMC+ | Skips each ad as it starts, for plans that have ads. Not yet tested on a plan with ads. On a live channel, an ad cannot be skipped past the live point. |
 | Skip ads (experimental) | Rakuten TV | Removes the ads from on-demand videos and the pre-roll from live channels. Ads that a live channel carries in its own stream still play. |
 | Skip ads (experimental) | Zattoo | Removes the pre-roll, mid-roll, fast-forward, and pause ads. Not yet tested on a device. |
-| Skip ads | The Roku Channel | Removes the bumper, pre-roll, and mid-roll ads from on-demand videos. |
-| Skip ads | Tubi | Removes the ads in videos, including ad breaks and image pause ads. |
-| Skip ads | YouTube TV | Removes the ads YouTube adds to on-demand videos and recordings in the official YouTube TV app, along with ad and analytics tracking. Experimental and not yet tested on a device. It needs version 4.01.03, for Android TV devices on Android 12 or later. Commercials that are part of a live broadcast still play. |
-| Skip ads (experimental) | Hulu | Removes the ads Hulu stitches into its on-demand videos, through an in-process native hook, with no root. It removed the ad breaks from an on-demand episode in testing, but it has not been tested widely and may not remove every ad. It only removes explicit ad periods, so it does not affect ad-free content. Live broadcast commercials are part of the broadcast and still play. Sign in with the activation code at hulu.com/activate. |
+| Skip ads (experimental) | Hulu | Removes the ads Hulu adds to on-demand videos. It may not remove every ad, and commercials in live broadcasts still play. Sign in with the code at hulu.com/activate. |
 | Skip launch video | Disney+ | Opens the app without the branded intro animation. |
 | Skip launch video | Pluto TV | Opens the app with the static logo instead of the branded intro video. |
 | Skip launch video | Tubi (experimental, off by default) | Opens the app without the animated Tubi logo and its sound. |
 | Skip lion intro | MGM+ | Opens the app after the MGM+ logo, without the lion intro video. |
 | Skip pre-roll promo | Starz | Starts titles without the promo for other Starz shows that plays first. |
 | Skip splash sound | Fox One | Opens the app with the silent splash animation. Without it, a re-signed Fox One 1.21.0 plays a few seconds of static at launch. |
-| Streaming titles only | JustWatch (off by default) | Shows only titles you can stream on a subscription or for free on the Watchlist. Titles you can only rent or buy are hidden. Picking a Types filter in the app overrides this. |
+| Streaming titles only | JustWatch (off by default) | Shows only Watchlist titles you can stream on a subscription or for free. A Types filter in the app overrides it. |
 | Use the public web app | MS NOW | Loads the public MS NOW web app. The 7.10.2 build loads a test version of it by default. |
-| Video quality | HBO Max (off by default) | Plays the video resolution you choose instead of letting the app pick one. Videos can buffer if your connection is too slow for it. |
-| YT TV+ (ad-free YouTube TV) | YouTube TV | Makes this app into YT TV+, an ad-free YouTube TV app that installs beside your other apps. It loads the YouTube TV live guide, library, and DVR, and removes the ads YouTube adds to on-demand videos and recordings, along with ad and analytics tracking. It does not give you regular YouTube. Commercials that are part of a live broadcast still play. Sign in with the code at tv.youtube.com/start. |
+| YT TV+ (ad-free YouTube TV) | YouTube TV | Makes this app into YT TV+, a YouTube TV app without the ads YouTube adds to on-demand videos and recordings. Commercials in live broadcasts still play. Sign in with the code at tv.youtube.com/start. |
