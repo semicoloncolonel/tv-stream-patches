@@ -1,3 +1,12 @@
+# [1.4.0-dev.3](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.4.0-dev.2...v1.4.0-dev.3) (2026-12-26)
+
+
+### Bug Fixes
+
+* Correct the app descriptions that named an old version code ([fcfdb1b](https://github.com/semicoloncolonel/tv-stream-patches/commit/fcfdb1bbcdb2fa9f9d9d5c0baefaf6fade0f948d))
+* **JustWatch:** Support MicroG 8 for Google sign-in ([15da262](https://github.com/semicoloncolonel/tv-stream-patches/commit/15da262ffe1f9a1b818ea58a86832a7ab4cc5528))
+* **Pluto TV:** List 17.6.0 for Android TV as well as Fire TV ([e0bd2c3](https://github.com/semicoloncolonel/tv-stream-patches/commit/e0bd2c3dff6d3ce45d4c67a28f5149dacfa873c6))
+
 # [1.4.0-dev.2](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.4.0-dev.1...v1.4.0-dev.2) (2026-12-26)
 
 
