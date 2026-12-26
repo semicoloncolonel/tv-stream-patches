@@ -16,7 +16,7 @@ object Constants {
         appIconColor = 0x031840,
         // The phone build shares the package name but has its own version
         // names (7.22.0) and codes.
-        targets = listOf(AppTarget("2.18.1", versionCode = 202610272), devTarget("2.19.1", versionCode = 202611202)),
+        targets = listOf(AppTarget("2.18.1", versionCode = 202610272), AppTarget("2.19.1", versionCode = 202611202), devTarget("2.19.2", versionCode = 202612031), devTarget("2.19.3", versionCode = 202612081)),
         formFactor = FormFactor.TV,
     )
 

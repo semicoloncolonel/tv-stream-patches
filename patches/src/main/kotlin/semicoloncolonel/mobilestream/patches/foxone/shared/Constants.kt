@@ -16,7 +16,8 @@ object Constants {
         targets = listOf(
             AppTarget("1.20.0"),
             AppTarget("1.21.0", versionCode = 520261111),
-            devTarget("1.22.0", versionCode = 520261120),
+            AppTarget("1.22.0", versionCode = 520261120),
+            devTarget("1.23.0", versionCode = 520261209),
         ),
         formFactor = FormFactor.TV,
     )

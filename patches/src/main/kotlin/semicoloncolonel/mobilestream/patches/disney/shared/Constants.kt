@@ -21,7 +21,8 @@ object Constants {
             // it only on a TV. The older +rc2 phone build is pinned below.
             AppTarget("26.20.0+rc3-2026.11.02"),
             AppTarget("26.21.0+rc3-2026.11.17", versionCode = 1794879420),
-            devTarget("26.22.0+rc3-2026.12.02", versionCode = 1796250390),
+            AppTarget("26.22.0+rc3-2026.12.02", versionCode = 1796250390),
+            devTarget("26.23.1+rc1-2026.12.17", versionCode = 1797547030),
         ),
         formFactor = FormFactor.TV,
     )

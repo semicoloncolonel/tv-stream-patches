@@ -38,9 +38,9 @@ object Constants {
         description = "The Android TV app. Patch the Android TV build: version code 220050 for 7.10.2.",
         apkFileType = ApkFileType.APKM,
         appIconColor = 0x0A2240,
-        // 7.10.2 is a "beta" build type, likely from Google Play's beta track.
-        // Move to the public version once it is confirmed.
-        targets = listOf(AppTarget("7.10.2", versionCode = 220050, isExperimental = true)),
+        // 7.10.2 has a "beta" build type, but it is the version Google Play
+        // serves to a TV with no beta enrollment.
+        targets = listOf(AppTarget("7.10.2", versionCode = 220050)),
         formFactor = FormFactor.TV,
     )
 

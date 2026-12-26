@@ -2,21 +2,25 @@
  * The native ad strip is a port of ajstrick81's Prime Video Android TV patch
  * (GPL-3.0): https://github.com/ajstrick81/morphe-androidtv-patches
  * ALL CREDIT FOR THE ORIGINAL DESIGN GOES TO ajstrick81. Changes: built for
- * arm64-v8a (which the original never shipped), and the v7a-only inline mid-roll
- * patch reports "not applicable" on arm64 instead of logging every 500ms.
+ * arm64-v8a as well as armeabi-v7a, and the v7a-only inline mid-roll
+ * patch reports "not applicable" on arm64 instead of logging every 500ms. The
+ * library also keeps the player's timeline message for Auto-skip, and each patch
+ * turns on only its own part. Its source is in extensions-native/pvhook.
  */
 
 package semicoloncolonel.mobilestream.patches.primevideotv.nativehook
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.patch.resourcePatch
 import org.w3c.dom.Element
 
 // Prime Video's Application class, read from the manifest's <application
-// android:name> (com.amazon.primevideo.PrimeVideoApplication). skipAdsPatch,
-// which depends on this patch, injects the loader into its onCreate.
-internal lateinit var applicationClass: String
+// android:name> (com.amazon.primevideo.PrimeVideoApplication). The patches that
+// depend on this one inject their loader call into its onCreate.
+private lateinit var applicationClass: String
 
 private const val LIB = "libpvhook.so"
 private val ABIS = listOf("arm64-v8a", "armeabi-v7a")
@@ -26,8 +30,8 @@ private val ABIS = listOf("arm64-v8a", "armeabi-v7a")
 // lib/<abi>/libignite.so for every ABI it ships (allAbis = both). We put our
 // hook beside it so the app loads the matching one.
 //
-// A dependency of Skip ads.
-val bundleAdStripHookPatch = resourcePatch {
+// A dependency of Skip ads and Auto-skip.
+val bundleNativeHookPatch = resourcePatch {
     execute {
         var written = 0
         for (abi in ABIS) {
@@ -53,7 +57,7 @@ val bundleAdStripHookPatch = resourcePatch {
             throw PatchException(
                 "Prime Video's native engine (libignite.so) was not found in this input. " +
                     "Patch the full APKM bundle (base plus the ABI split) — the native " +
-                    "libraries live in the split and the ad strip has nothing to attach to.",
+                    "libraries live in the split and the hook has nothing to attach to.",
             )
         }
 
@@ -75,4 +79,23 @@ val bundleAdStripHookPatch = resourcePatch {
             applicationClass = "L" + className.replace('.', '/') + ";"
         }
     }
+}
+
+/** Calls a PrimeVideoHookLoader method at the start of the Application's onCreate. */
+internal fun BytecodePatchContext.loadHook(method: String) {
+    if (classDefByOrNull(applicationClass) == null) {
+        throw PatchException("Application class $applicationClass not found")
+    }
+    val onCreate = mutableClassDefBy(applicationClass).methods.firstOrNull {
+        it.name == "onCreate" &&
+            it.returnType == "V" &&
+            it.parameterTypes.isEmpty() &&
+            it.implementation != null
+    } ?: throw PatchException("$applicationClass does not override onCreate")
+
+    onCreate.addInstructions(
+        0,
+        "invoke-static {}, " +
+            "Lsemicoloncolonel/mobilestream/extension/primevideotv/PrimeVideoHookLoader;->$method()V",
+    )
 }

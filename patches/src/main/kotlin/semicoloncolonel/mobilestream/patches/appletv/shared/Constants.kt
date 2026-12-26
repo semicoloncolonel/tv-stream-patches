@@ -19,7 +19,8 @@ object Constants {
         appIconColor = 0x000000,
         targets = listOf(
             AppTarget("17.0.3", versionCode = 170300),
-            devTarget("17.0.4", versionCode = 170400),
+            AppTarget("17.0.4", versionCode = 170400),
+            devTarget("17.0.5", versionCode = 170500),
             AppTarget(version = "17.0.2", versionCode = 170202),
         ),
         formFactor = FormFactor.TV,

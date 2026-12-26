@@ -17,8 +17,10 @@ object Constants {
         apkFileType = ApkFileType.APKM,
         appIconColor = 0x1D428A,
         targets = listOf(
-            devTarget("1.2.0.20261103221954", versionCode = 6161027),
-            devTarget("1.4.0.20261113201204", versionCode = 6163020),
+            AppTarget("1.2.0.20261103221954", versionCode = 6161027),
+            AppTarget("1.4.0.20261113201204", versionCode = 6163020),
+            devTarget("1.5.0.20261130160807", versionCode = 6164020),
+            devTarget("1.6.0.20261209170255", versionCode = 6165020),
             AppTarget("1.1.0.20261026155843"),
         ),
         formFactor = FormFactor.TV,

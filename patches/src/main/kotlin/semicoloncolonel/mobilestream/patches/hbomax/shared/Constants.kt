@@ -15,7 +15,8 @@ object Constants {
         appIconColor = 0x002BE7,
         targets = listOf(
             AppTarget(version = "22.0.0.36", versionCode = 1842000036, minSdk = 29),
-            devTarget("22.1.0.82", versionCode = 1842010082),
+            AppTarget("22.1.0.82", versionCode = 1842010082),
+            devTarget("22.2.0.77", versionCode = 1842020077),
         ),
         formFactor = FormFactor.TV,
     )
@@ -30,7 +31,8 @@ object Constants {
         appIconColor = 0x002BE7,
         targets = listOf(
             AppTarget(version = "22.0.0.36", versionCode = 1842000036, minSdk = 29),
-            devTarget("22.1.0.82", versionCode = 1842010082),
+            AppTarget("22.1.0.82", versionCode = 1842010082),
+            devTarget("22.2.0.77", versionCode = 1842020077),
         ),
         formFactor = FormFactor.TV,
     )

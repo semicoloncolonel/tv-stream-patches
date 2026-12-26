@@ -30,7 +30,9 @@ object Constants {
             // Shield (Android 11) on 2026-11-16.
             AppTarget("26.44.5"),
             AppTarget("26.45.4", versionCode = 2645004),
-            devTarget("26.48.2", versionCode = 2648002),
+            AppTarget("26.48.2", versionCode = 2648002),
+            devTarget("26.48.9", versionCode = 2648009),
+            devTarget("26.49.8", versionCode = 2649008),
         ),
         formFactor = FormFactor.TV,
     )
