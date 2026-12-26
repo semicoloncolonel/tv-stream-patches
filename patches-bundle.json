@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-26T00:33:13",
-  "description": "# [1.4.0-dev.1](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.3.0...v1.4.0-dev.1) (2026-12-26)\n\n\n### Features\n\n* **release:** Begin the 1.4.0 dev line ([f54ffc5](https://github.com/semicoloncolonel/tv-stream-patches/commit/f54ffc5b5fff5ceb1fa778604a8b2c9995847bb3))",
-  "download_url": "https://github.com/semicoloncolonel/tv-stream-patches/releases/download/v1.4.0-dev.1/patches-1.4.0-dev.1.mpp",
+  "created_at": "2026-12-26T09:00:39",
+  "description": "# [1.4.0-dev.2](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.4.0-dev.1...v1.4.0-dev.2) (2026-12-26)\n\n\n### Bug Fixes\n\n* **JustWatch:** Support MicroG 8 for Google sign-in ([e2287eb](https://github.com/semicoloncolonel/tv-stream-patches/commit/e2287eb678e78658cb629b48ff05f55844a16e36))",
+  "download_url": "https://github.com/semicoloncolonel/tv-stream-patches/releases/download/v1.4.0-dev.2/patches-1.4.0-dev.2.mpp",
   "signature_download_url": "",
-  "version": "1.4.0-dev.1",
+  "version": "1.4.0-dev.2",
   "public_key": "6sNE7CnUmEbvfVcaYklfOzJuN60m4+HH2LKlqlxhSN0="
 }
