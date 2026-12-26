@@ -175,10 +175,13 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -a -F app-updates/bump-message.txt
           # Start from the newest dev, including any pre-release published by hand.
+          pushed=""
           for attempt in 1 2 3; do
-            git pull --rebase origin dev && git push origin HEAD:dev && break
+            if git pull --rebase origin dev && git push origin HEAD:dev; then pushed=1; break; fi
             sleep 15
           done
+          # Without the push there is nothing new on dev to release.
+          [ -n "$pushed" ] || { echo "::error::Could not push the bump to dev"; exit 1; }
           # A push made with GITHUB_TOKEN does not start other workflows.
           sha=$(git rev-parse HEAD)
           gh workflow run release.yml --ref dev

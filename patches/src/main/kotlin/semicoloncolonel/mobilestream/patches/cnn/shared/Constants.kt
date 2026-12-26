@@ -4,7 +4,6 @@ import app.morphe.patcher.patch.ApkFileType
 import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.FormFactor
-import semicoloncolonel.mobilestream.patches.shared.misc.devTarget
 
 object Constants {
     val COMPATIBILITY = Compatibility(
@@ -14,7 +13,7 @@ object Constants {
         apkFileType = ApkFileType.APKM,
         appIconColor = 0xCC0000,
         // The phone app is a different package, com.cnn.mobile.android.phone.
-        targets = listOf(AppTarget("26.10.1", versionCode = 10894), devTarget("26.11.0", versionCode = 11029)),
+        targets = listOf(AppTarget("26.10.1", versionCode = 10894), AppTarget("26.11.0", versionCode = 11029)),
         formFactor = FormFactor.TV,
     )
 }
