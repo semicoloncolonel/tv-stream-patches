@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.3.0",
+  "version": "1.4.0-dev.1",
   "patches": [
     {
       "name": "Allow screenshots",
@@ -1765,6 +1765,38 @@
                 "X86": 1081
               },
               "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Block analytics & tracking",
+      "description": "Stops the app's analytics, crash reporting, marketing, and ad event services. Experimental, not yet tested on a device.",
+      "default": false,
+      "category": "Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zattoo.player",
+          "name": "Zattoo",
+          "description": "The Android TV app. Patch the Android TV build: version code 179560413 for 6.2647.0.",
+          "apkFileType": "APKM",
+          "appIconColor": "#F96522",
+          "signatures": null,
+          "formFactor": "TV",
+          "targets": [
+            {
+              "version": "6.2647.0",
+              "versionCodes": {
+                "ARM64_V8A": 179560413,
+                "ARMEABI_V7A": 179560413,
+                "X86_64": 179560413,
+                "X86": 179560413
+              },
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             }
@@ -6899,6 +6931,38 @@
     },
     {
       "name": "Skip ads",
+      "description": "Removes the pre-roll and mid-roll ads from on-demand videos, and the pre-roll from live channels.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "tv.wuaki.apptv",
+          "name": "Rakuten TV",
+          "description": "The Rakuten TV Android TV app.",
+          "apkFileType": "APKM",
+          "appIconColor": "#BF0002",
+          "signatures": null,
+          "formFactor": "TV",
+          "targets": [
+            {
+              "version": "4.14.6",
+              "versionCodes": {
+                "ARM64_V8A": 4140601,
+                "ARMEABI_V7A": 4140601,
+                "X86_64": 4140601,
+                "X86": 4140601
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Skip ads",
       "description": "Removes the Roku bumper, pre-roll, and mid-roll ads from videos.",
       "default": true,
       "category": null,
@@ -7047,6 +7111,38 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Android TV build, Android 12 or later"
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Skip ads",
+      "description": "Removes the pre-roll, mid-roll, fast-forward, and pause ads.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.zattoo.player",
+          "name": "Zattoo",
+          "description": "The Android TV app. Patch the Android TV build: version code 179560413 for 6.2647.0.",
+          "apkFileType": "APKM",
+          "appIconColor": "#F96522",
+          "signatures": null,
+          "formFactor": "TV",
+          "targets": [
+            {
+              "version": "6.2647.0",
+              "versionCodes": {
+                "ARM64_V8A": 179560413,
+                "ARMEABI_V7A": 179560413,
+                "X86_64": 179560413,
+                "X86": 179560413
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
             }
           ]
         }
