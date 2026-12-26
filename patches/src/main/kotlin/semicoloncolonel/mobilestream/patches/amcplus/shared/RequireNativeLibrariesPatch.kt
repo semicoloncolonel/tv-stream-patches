@@ -31,7 +31,7 @@ internal val requireNativeLibrariesPatch = resourcePatch {
         if (!present) {
             throw PatchException(
                 "AMC+'s native libraries are missing from this input. Patch the full " +
-                    "APKM bundle (base plus the ABI split) from APKMirror. Do not use " +
+                    "bundle (base plus the ABI split). Do not use " +
                     "\"Use installed app\" or a base.apk alone, because the native " +
                     "libraries are in the split and the patched app would crash.",
             )

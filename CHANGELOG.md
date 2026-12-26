@@ -12,6 +12,21 @@
 
 * **release:** Begin the 1.4.0 dev line ([f54ffc5](https://github.com/semicoloncolonel/tv-stream-patches/commit/f54ffc5b5fff5ceb1fa778604a8b2c9995847bb3))
 
+## [1.3.2](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.3.1...v1.3.2) (2026-12-26)
+
+
+### Bug Fixes
+
+* **JustWatch:** Support MicroG 8 for Google sign-in ([15da262](https://github.com/semicoloncolonel/tv-stream-patches/commit/15da262ffe1f9a1b818ea58a86832a7ab4cc5528))
+
+## [1.3.1](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.3.0...v1.3.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* Correct the app descriptions that named an old version code ([fcfdb1b](https://github.com/semicoloncolonel/tv-stream-patches/commit/fcfdb1bbcdb2fa9f9d9d5c0baefaf6fade0f948d))
+* **Pluto TV:** List 17.6.0 for Android TV as well as Fire TV ([e0bd2c3](https://github.com/semicoloncolonel/tv-stream-patches/commit/e0bd2c3dff6d3ce45d4c67a28f5149dacfa873c6))
+
 ## [1.3.0](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.2.2...v1.3.0) (2026-12-26)
 
 This release adds AMC+, for 32 apps in total. It also adds new patches for Tubi, Prime Video, and Peacock, and updates 20 apps to newer versions.

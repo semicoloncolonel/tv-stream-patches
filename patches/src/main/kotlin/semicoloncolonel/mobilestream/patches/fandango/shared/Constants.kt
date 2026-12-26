@@ -10,8 +10,7 @@ object Constants {
     val COMPATIBILITY = Compatibility(
         name = "Fandango at Home",
         packageName = "air.com.vudu.air.DownloaderTablet",
-        description = "The Android TV app, formerly Vudu. Patch the Android TV build: version code 179219068 " +
-            "for 10.20.a016.",
+        description = "The Android TV app, formerly Vudu. Patch the Android TV build, not the phone build.",
         apkFileType = ApkFileType.APKM,
         appIconColor = 0x3D7CF4,
         // The Android TV build's version names end in .aNNN and the phone
