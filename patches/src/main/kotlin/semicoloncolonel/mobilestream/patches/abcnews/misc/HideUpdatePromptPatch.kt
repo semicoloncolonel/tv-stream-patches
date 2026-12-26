@@ -21,7 +21,7 @@ internal object UpdateCheckerInitFingerprint : Fingerprint(
 
 @Suppress("unused")
 val hideUpdatePromptPatch = bytecodePatch(
-    name = "Hide update prompt",
+    name = "Hide update prompts",
     description = "Stops the app from asking for, or requiring, an update from Google Play.",
 ) {
     category("Interface")

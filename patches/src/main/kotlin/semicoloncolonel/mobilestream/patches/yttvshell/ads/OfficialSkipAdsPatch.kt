@@ -68,10 +68,9 @@ private val requireOfficialNativeLibsPatch = resourcePatch {
 @Suppress("unused")
 val officialSkipAdsPatch = bytecodePatch(
     name = "Skip ads",
-    description = "Removes the ads YouTube adds to on-demand videos and recordings in the official YouTube TV " +
-        "app, along with ad and analytics tracking. Experimental and not yet tested on a device. It needs " +
-        "version 4.01.03, for Android TV devices on Android 12 or later. Commercials that are part of a " +
-        "live broadcast still play.",
+    description = "Removes the ads YouTube adds to on-demand videos and recordings, and ad tracking. Commercials " +
+        "in live broadcasts still play. Needs version 4.01.03 on Android 12 or later. Not yet tested on " +
+        "a device.",
 ) {
     category("Ads")
     compatibleWith(Constants.OFFICIAL_COMPATIBILITY)

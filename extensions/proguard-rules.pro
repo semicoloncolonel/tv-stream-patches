@@ -137,7 +137,7 @@
 # NFL — "Skip ads" web view layer. Called only from injected smali.
 -keep class semicoloncolonel.mobilestream.extension.nfl.NflWebAds { public static *; }
 
-# Tubi — "Highest quality". Called only from injected smali.
+# Tubi — "Force highest quality". Called only from injected smali.
 -keep class semicoloncolonel.mobilestream.extension.tubi.TubiQuality { public static *; }
 # Tubi — "Hide video quality survey". Called only from injected smali.
 -keep class semicoloncolonel.mobilestream.extension.tubi.TubiQualitySurvey {

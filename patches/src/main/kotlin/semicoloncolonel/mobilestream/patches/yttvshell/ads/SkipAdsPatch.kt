@@ -63,10 +63,9 @@ internal object StartupGuardRedirectNavigationFingerprint : Fingerprint(
 @Suppress("unused")
 val skipAdsPatch = bytecodePatch(
     name = "YT TV+ (ad-free YouTube TV)",
-    description = "Makes this app into YT TV+, an ad-free YouTube TV app that installs beside your other apps. " +
-        "It loads the YouTube TV live guide, library, and DVR, and removes the ads YouTube adds to on-demand " +
-        "videos and recordings, along with ad and analytics tracking. It does not give you regular YouTube. " +
-        "Commercials that are part of a live broadcast still play. Sign in with the code at tv.youtube.com/start.",
+    description = "Makes this app into YT TV+, a YouTube TV app without the ads YouTube adds to on-demand videos " +
+        "and recordings. Commercials in live broadcasts still play. Sign in with the code at " +
+        "tv.youtube.com/start.",
 ) {
     category("Ads")
     compatibleWith(Constants.COMPATIBILITY)

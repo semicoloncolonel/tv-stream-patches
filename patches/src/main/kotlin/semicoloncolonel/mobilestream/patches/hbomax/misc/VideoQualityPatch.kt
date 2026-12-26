@@ -43,7 +43,7 @@ internal object TrackSelectorViewportFingerprint : Fingerprint(
 
 @Suppress("unused")
 val videoQualityPatch = bytecodePatch(
-    name = "Video quality",
+    name = "Force highest quality",
     description = "Plays the video resolution you choose instead of letting the app pick one. " +
         "Videos can buffer if your connection is too slow for it.",
     default = false,

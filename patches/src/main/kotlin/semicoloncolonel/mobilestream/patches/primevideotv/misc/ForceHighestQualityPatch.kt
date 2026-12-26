@@ -31,9 +31,8 @@ private const val CODEC_QUERY_RESULT =
 @Suppress("unused")
 val forceHighestQualityPatch = bytecodePatch(
     name = "Force highest quality",
-    description = "Reports every video quality as fully supported, so the app streams the " +
-        "highest available. Experimental: can stutter or fail on a device that cannot decode " +
-        "the top quality.",
+    description = "Streams the highest quality available. Experimental: videos can stutter or fail on a device " +
+        "that cannot decode it.",
     default = false,
 ) {
     category("Video")

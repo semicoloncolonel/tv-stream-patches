@@ -31,8 +31,7 @@ internal object OtaRestartFingerprint : Fingerprint(
 @Suppress("unused")
 val disableOtaUpdatesPatch = bytecodePatch(
     name = "Disable over-the-air updates",
-    description = "Keeps the app on the code that shipped in the APK, so the AMC+ server " +
-        "cannot replace it with a downloaded update that could undo the other patches.",
+    description = "Stops AMC+ from downloading updates that could undo the other patches.",
 ) {
     compatibleWith(Constants.COMPATIBILITY)
 
