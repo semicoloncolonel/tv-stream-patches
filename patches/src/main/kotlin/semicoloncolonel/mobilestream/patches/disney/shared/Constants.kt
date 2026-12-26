@@ -9,7 +9,7 @@ object Constants {
     val COMPATIBILITY = Compatibility(
         name = "Disney+",
         packageName = "com.disney.disneyplus",
-        description = "The Disney+ app. Patch the build with version code 1793662190.",
+        description = "The Disney+ app for Android TV. Patch the Android TV build, not the phone build.",
         apkFileType = ApkFileType.APKM,
         appIconColor = 0x113CCF,
         targets = listOf(

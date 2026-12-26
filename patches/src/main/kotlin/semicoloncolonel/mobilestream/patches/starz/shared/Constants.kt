@@ -9,8 +9,7 @@ object Constants {
     val COMPATIBILITY = Compatibility(
         name = "Starz",
         packageName = "com.bydeluxe.d3.android.program.starz",
-        description = "The Starz app. Patch the Android TV build: version code 9511 for 6.12.1, " +
-            "or 9510 for 6.12.0.",
+        description = "The Starz app for Android TV. Its version codes start with 9, and the phone app's start with 4.",
         apkFileType = ApkFileType.APKM,
         appIconColor = 0x000000,
         // 6.12.1 is pinned to the Android TV build's version code (9511). The phone and

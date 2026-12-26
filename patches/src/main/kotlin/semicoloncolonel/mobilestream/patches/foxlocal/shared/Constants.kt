@@ -10,7 +10,7 @@ object Constants {
     val COMPATIBILITY = Compatibility(
         name = "Fox Local",
         packageName = "com.fox.fts.android",
-        description = "The Android TV app. Patch the Android TV build: version code 202610272 for 2.18.1.",
+        description = "The Android TV app. Patch the Android TV build, not the phone build.",
         apkFileType = ApkFileType.APKM,
         appIconColor = 0x031840,
         // The phone build shares the package name but has its own version
