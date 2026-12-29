@@ -1,3 +1,10 @@
+# [1.4.0-dev.4](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.4.0-dev.3...v1.4.0-dev.4) (2026-12-29)
+
+
+### Bug Fixes
+
+* testing NFL (Android TV) 18.31.0 ([bcd20ae](https://github.com/semicoloncolonel/tv-stream-patches/commit/bcd20aec7bebd1c9281874c73a7950203004d5e7))
+
 # [1.4.0-dev.3](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.4.0-dev.2...v1.4.0-dev.3) (2026-12-26)
 
 
