@@ -89,6 +89,8 @@ public final class TrackerBlocker {
             "splunkcloud.com", "sumologic.com",
             // WaPo's ad-tech platform: article metadata for contextual ad targeting.
             "ads-metadata-prod.zeustechnology.com",
+            // Xumo Play for Android TV: its own usage beacons.
+            "android-tv-beacons.xumo.com",
             // Pluto TV phone (17.2.0)
             "kochava.com", // attribution
             "segment.io", "segment.com", // Segment / Twilio Segment
