@@ -27,6 +27,7 @@ import semicoloncolonel.mobilestream.patches.hbomax.shared.Constants as HboMax
 import semicoloncolonel.mobilestream.patches.mgm.shared.Constants as Mgm
 import semicoloncolonel.mobilestream.patches.pbs.shared.Constants as Pbs
 import semicoloncolonel.mobilestream.patches.peacock.shared.Constants as Peacock
+import semicoloncolonel.mobilestream.patches.paramount.shared.Constants as Paramount
 import semicoloncolonel.mobilestream.patches.pluto.shared.Constants as Pluto
 import semicoloncolonel.mobilestream.patches.starz.shared.Constants as Starz
 import semicoloncolonel.mobilestream.patches.tubi.shared.Constants as Tubi
@@ -56,6 +57,7 @@ val disableAutoUpdatesPatch = resourcePatch(
         Tubi.COMPATIBILITY,
         Disney.COMPATIBILITY,
         Pluto.COMPATIBILITY,
+        Paramount.COMPATIBILITY,
         HboMax.COMPATIBILITY,
         HboMax.STREAM_COMPATIBILITY,
         DiscoveryPlus.COMPATIBILITY,
