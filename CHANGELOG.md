@@ -1,3 +1,10 @@
+# [1.4.0-dev.5](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.4.0-dev.4...v1.4.0-dev.5) (2026-12-31)
+
+
+### Bug Fixes
+
+* **Plex:** Offer 2026.24.0 on Android 7.0 and later ([b92fafd](https://github.com/semicoloncolonel/tv-stream-patches/commit/b92fafd202db539bf53d71ff2b232e5617a5d040))
+
 # [1.4.0-dev.4](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.4.0-dev.3...v1.4.0-dev.4) (2026-12-29)
 
 
