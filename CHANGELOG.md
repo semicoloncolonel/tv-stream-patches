@@ -1,3 +1,12 @@
+# [1.4.0-dev.7](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.4.0-dev.6...v1.4.0-dev.7) (2026-12-31)
+
+
+### Features
+
+* **discovery+:** Add Android TV patches ([1430502](https://github.com/semicoloncolonel/tv-stream-patches/commit/143050222b210a1443a4c5a0c3a91dd0c550fc05))
+* **Fawesome:** Add Android TV patches ([3bae29a](https://github.com/semicoloncolonel/tv-stream-patches/commit/3bae29a3a530516214e05c57912823fd2d4c1c4d))
+* **Xumo Play:** Add Android TV patches ([632b5cf](https://github.com/semicoloncolonel/tv-stream-patches/commit/632b5cf2553f654abeedf3307dc303e8bffe6ddd))
+
 # [1.4.0-dev.6](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.4.0-dev.5...v1.4.0-dev.6) (2026-12-31)
 
 

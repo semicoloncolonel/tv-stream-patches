@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-31T06:39:51",
-  "description": "# [1.4.0-dev.6](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.4.0-dev.5...v1.4.0-dev.6) (2026-12-31)\n\n\n### Features\n\n* **Paramount+:** Add Android TV patches ([684b8f4](https://github.com/semicoloncolonel/tv-stream-patches/commit/684b8f459141c4eceeb1b5191c890e2756d54851))",
-  "download_url": "https://github.com/semicoloncolonel/tv-stream-patches/releases/download/v1.4.0-dev.6/patches-1.4.0-dev.6.mpp",
+  "created_at": "2026-12-31T07:13:32",
+  "description": "# [1.4.0-dev.7](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.4.0-dev.6...v1.4.0-dev.7) (2026-12-31)\n\n\n### Features\n\n* **discovery+:** Add Android TV patches ([1430502](https://github.com/semicoloncolonel/tv-stream-patches/commit/143050222b210a1443a4c5a0c3a91dd0c550fc05))\n* **Fawesome:** Add Android TV patches ([3bae29a](https://github.com/semicoloncolonel/tv-stream-patches/commit/3bae29a3a530516214e05c57912823fd2d4c1c4d))\n* **Xumo Play:** Add Android TV patches ([632b5cf](https://github.com/semicoloncolonel/tv-stream-patches/commit/632b5cf2553f654abeedf3307dc303e8bffe6ddd))",
+  "download_url": "https://github.com/semicoloncolonel/tv-stream-patches/releases/download/v1.4.0-dev.7/patches-1.4.0-dev.7.mpp",
   "signature_download_url": "",
-  "version": "1.4.0-dev.6",
+  "version": "1.4.0-dev.7",
   "public_key": "6sNE7CnUmEbvfVcaYklfOzJuN60m4+HH2LKlqlxhSN0="
 }
