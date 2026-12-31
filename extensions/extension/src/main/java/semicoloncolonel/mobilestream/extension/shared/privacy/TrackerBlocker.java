@@ -89,6 +89,8 @@ public final class TrackerBlocker {
             "splunkcloud.com", "sumologic.com",
             // WaPo's ad-tech platform: article metadata for contextual ad targeting.
             "ads-metadata-prod.zeustechnology.com",
+            // Fawesome for Android TV: its own usage log.
+            "log.ifood.tv",
             // Xumo Play for Android TV: its own usage beacons.
             "android-tv-beacons.xumo.com",
             // Pluto TV phone (17.2.0)
