@@ -12,6 +12,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
+import semicoloncolonel.mobilestream.patches.discoveryplus.shared.Constants as DiscoveryPlus
 import semicoloncolonel.mobilestream.patches.hbomax.shared.Constants
 
 // HBO Max 22.0.0.321 (phone) and 22.0.0.36 (Android TV) share Discovery's
@@ -48,7 +49,7 @@ val videoQualityPatch = bytecodePatch(
         "Videos can buffer if your connection is too slow for it.",
     default = false,
 ) {
-    compatibleWith(Constants.COMPATIBILITY, Constants.STREAM_COMPATIBILITY)
+    compatibleWith(Constants.COMPATIBILITY, Constants.STREAM_COMPATIBILITY, DiscoveryPlus.COMPATIBILITY)
 
     extendWith("extensions/extension.mpe")
 
