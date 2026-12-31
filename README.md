@@ -34,7 +34,7 @@ The phone patches are a separate source, [mobile-enhancement-patches](https://gi
 
 <!-- apps:start -->
 
-TV Stream Patches supports 36 Android TV apps: ABC News, AMC+, Apple TV, CBS News, CNBC, CNN, Disney+, ESPN, Fandango at Home, Fawesome, Fox Local, Fox News, Fox One, HBO Max, Hulu, JustWatch, MGM+, MLB, Movies Anywhere, MS NOW, NBA, NBC News, NewsNation, NFL, Paramount+, PBS, Peacock, Plex, Pluto TV, Prime Video, Rakuten TV, Starz, The Roku Channel, Tubi, YouTube TV, and Zattoo. [Supported apps](https://github.com/semicoloncolonel/tv-stream-patches/blob/main/docs/apps.md) lists the patches and the tested versions for each.
+TV Stream Patches supports 37 Android TV apps: ABC News, AMC+, Apple TV, CBS News, CNBC, CNN, Disney+, ESPN, Fandango at Home, Fawesome, Fox Local, Fox News, Fox One, HBO Max, Hulu, JustWatch, MGM+, MLB, Movies Anywhere, MS NOW, NBA, NBC News, NewsNation, NFL, Paramount+, PBS, Peacock, Plex, Pluto TV, Prime Video, Rakuten TV, Starz, The Roku Channel, Tubi, Xumo Play, YouTube TV, and Zattoo. [Supported apps](https://github.com/semicoloncolonel/tv-stream-patches/blob/main/docs/apps.md) lists the patches and the tested versions for each.
 
 <!-- apps:end -->
 
