@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.4.0-dev.6",
+  "version": "1.4.0-dev.7",
   "patches": [
     {
       "name": "Allow screenshots",
@@ -1819,6 +1819,70 @@
     },
     {
       "name": "Block analytics & tracking (experimental)",
+      "description": "Stops the app's analytics, ad measurement, and marketing services. Not yet tested on a device.",
+      "default": false,
+      "category": "Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.discovery.discoveryplus.mobile",
+          "name": "discovery+",
+          "description": "The Android TV app from Google Play, not the phone app or the Fire TV app.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0A1EFF",
+          "signatures": null,
+          "formFactor": "TV",
+          "targets": [
+            {
+              "version": "22.2.0.69",
+              "versionCodes": {
+                "ARM64_V8A": 1842020069,
+                "ARMEABI_V7A": 1842020069,
+                "X86_64": 1842020069,
+                "X86": 1842020069
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Block analytics & tracking (experimental)",
+      "description": "Stops the app's analytics, ad measurement, and marketing services. Not yet tested on a device.",
+      "default": false,
+      "category": "Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.future.moviesByFawesomeAndroidTV",
+          "name": "Fawesome",
+          "description": "The Android TV build of Fawesome, not the phone build.",
+          "apkFileType": "APKM",
+          "appIconColor": "#000000",
+          "signatures": null,
+          "formFactor": "TV",
+          "targets": [
+            {
+              "version": "19.7",
+              "versionCodes": {
+                "ARM64_V8A": 189,
+                "ARMEABI_V7A": 189,
+                "X86_64": 189,
+                "X86": 189
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Block analytics & tracking (experimental)",
       "description": "Blocks the app's analytics and tracking requests (Hulu telemetry, Conviva, and Adobe) through an in-process native hook, with no root. Functional traffic is untouched.",
       "default": false,
       "category": "Privacy",
@@ -1871,6 +1935,38 @@
                 "ARMEABI_V7A": 520001075,
                 "X86_64": 520001075,
                 "X86": 520001075
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Block analytics & tracking (experimental)",
+      "description": "Stops the app's analytics, ad measurement, and marketing services. Not yet tested on a device.",
+      "default": false,
+      "category": "Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.xumo.xumo.tv",
+          "name": "Xumo Play",
+          "description": "The Android TV app from Google Play, not the phone app or the Fire TV app.",
+          "apkFileType": "APKM",
+          "appIconColor": "#6C2BD9",
+          "signatures": null,
+          "formFactor": "TV",
+          "targets": [
+            {
+              "version": "4.9.147",
+              "versionCodes": {
+                "ARM64_V8A": 147,
+                "ARMEABI_V7A": 147,
+                "X86_64": 147,
+                "X86": 147
               },
               "isExperimental": true,
               "minSdk": null,
@@ -2337,6 +2433,29 @@
                 "X86": 1842020077
               },
               "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.discovery.discoveryplus.mobile",
+          "name": "discovery+",
+          "description": "The Android TV app from Google Play, not the phone app or the Fire TV app.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0A1EFF",
+          "signatures": null,
+          "formFactor": "TV",
+          "targets": [
+            {
+              "version": "22.2.0.69",
+              "versionCodes": {
+                "ARM64_V8A": 1842020069,
+                "ARMEABI_V7A": 1842020069,
+                "X86_64": 1842020069,
+                "X86": 1842020069
+              },
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             }
@@ -3199,6 +3318,52 @@
                 "X86": 200001234
               },
               "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.future.moviesByFawesomeAndroidTV",
+          "name": "Fawesome",
+          "description": "The Android TV build of Fawesome, not the phone build.",
+          "apkFileType": "APKM",
+          "appIconColor": "#000000",
+          "signatures": null,
+          "formFactor": "TV",
+          "targets": [
+            {
+              "version": "19.7",
+              "versionCodes": {
+                "ARM64_V8A": 189,
+                "ARMEABI_V7A": 189,
+                "X86_64": 189,
+                "X86": 189
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.xumo.xumo.tv",
+          "name": "Xumo Play",
+          "description": "The Android TV app from Google Play, not the phone app or the Fire TV app.",
+          "apkFileType": "APKM",
+          "appIconColor": "#6C2BD9",
+          "signatures": null,
+          "formFactor": "TV",
+          "targets": [
+            {
+              "version": "4.9.147",
+              "versionCodes": {
+                "ARM64_V8A": 147,
+                "ARMEABI_V7A": 147,
+                "X86_64": 147,
+                "X86": 147
+              },
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             }
@@ -5159,6 +5324,38 @@
                 "X86": 53550583
               },
               "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide update prompt",
+      "description": "Stops the app from asking for an update each time it opens.",
+      "default": true,
+      "category": "Interface",
+      "compatiblePackages": [
+        {
+          "packageName": "com.future.moviesByFawesomeAndroidTV",
+          "name": "Fawesome",
+          "description": "The Android TV build of Fawesome, not the phone build.",
+          "apkFileType": "APKM",
+          "appIconColor": "#000000",
+          "signatures": null,
+          "formFactor": "TV",
+          "targets": [
+            {
+              "version": "19.7",
+              "versionCodes": {
+                "ARM64_V8A": 189,
+                "ARMEABI_V7A": 189,
+                "X86_64": 189,
+                "X86": 189
+              },
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             }
@@ -7396,6 +7593,70 @@
     },
     {
       "name": "Skip ads (experimental)",
+      "description": "Plays the version of a video that has no ad breaks, and removes the pause ads. Ads on live channels still play. Not yet tested on a device.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.discovery.discoveryplus.mobile",
+          "name": "discovery+",
+          "description": "The Android TV app from Google Play, not the phone app or the Fire TV app.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0A1EFF",
+          "signatures": null,
+          "formFactor": "TV",
+          "targets": [
+            {
+              "version": "22.2.0.69",
+              "versionCodes": {
+                "ARM64_V8A": 1842020069,
+                "ARMEABI_V7A": 1842020069,
+                "X86_64": 1842020069,
+                "X86": 1842020069
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Skip ads (experimental)",
+      "description": "Removes the video ads, the pause ads, and the banner ads. Not yet tested on a device.",
+      "default": true,
+      "category": "Ads",
+      "compatiblePackages": [
+        {
+          "packageName": "com.future.moviesByFawesomeAndroidTV",
+          "name": "Fawesome",
+          "description": "The Android TV build of Fawesome, not the phone build.",
+          "apkFileType": "APKM",
+          "appIconColor": "#000000",
+          "signatures": null,
+          "formFactor": "TV",
+          "targets": [
+            {
+              "version": "19.7",
+              "versionCodes": {
+                "ARM64_V8A": 189,
+                "ARMEABI_V7A": 189,
+                "X86_64": 189,
+                "X86": 189
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Skip ads (experimental)",
       "description": "Removes the ads Hulu stitches into its on-demand videos, through an in-process native hook, with no root. It removed the ad breaks from an on-demand episode in testing, but it has not been tested widely and may not remove every ad. It only removes explicit ad periods, so it does not affect ad-free content. Live broadcast commercials are part of the broadcast and still play. Sign in with the activation code at hulu.com/activate.",
       "default": true,
       "category": "Ads",
@@ -7448,6 +7709,38 @@
                 "ARMEABI_V7A": 520001075,
                 "X86_64": 520001075,
                 "X86": 520001075
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Skip ads (experimental)",
+      "description": "Removes the video ads the app adds, the pause ads, and the banner ads over videos. Ads that a live channel carries in its own stream still play. Not yet tested on a device.",
+      "default": true,
+      "category": "Ads",
+      "compatiblePackages": [
+        {
+          "packageName": "com.xumo.xumo.tv",
+          "name": "Xumo Play",
+          "description": "The Android TV app from Google Play, not the phone app or the Fire TV app.",
+          "apkFileType": "APKM",
+          "appIconColor": "#6C2BD9",
+          "signatures": null,
+          "formFactor": "TV",
+          "targets": [
+            {
+              "version": "4.9.147",
+              "versionCodes": {
+                "ARM64_V8A": 147,
+                "ARMEABI_V7A": 147,
+                "X86_64": 147,
+                "X86": 147
               },
               "isExperimental": true,
               "minSdk": null,
@@ -8068,6 +8361,29 @@
                 "X86": 1842020077
               },
               "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.discovery.discoveryplus.mobile",
+          "name": "discovery+",
+          "description": "The Android TV app from Google Play, not the phone app or the Fire TV app.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0A1EFF",
+          "signatures": null,
+          "formFactor": "TV",
+          "targets": [
+            {
+              "version": "22.2.0.69",
+              "versionCodes": {
+                "ARM64_V8A": 1842020069,
+                "ARMEABI_V7A": 1842020069,
+                "X86_64": 1842020069,
+                "X86": 1842020069
+              },
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             }
