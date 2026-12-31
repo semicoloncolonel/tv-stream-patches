@@ -200,3 +200,7 @@
 -keep class semicoloncolonel.mobilestream.extension.rakuten.RakutenAds {
     public static void attach(android.webkit.WebView);
 }
+
+# Paramount+ - "Force highest quality". Called only from injected bytecode, when
+# the "Remove the server's limits" option is on.
+-keep class semicoloncolonel.mobilestream.extension.paramount.misc.ParamountServerQuality { public static *; }
