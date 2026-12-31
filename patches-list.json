@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.4.0-dev.4",
+  "version": "1.4.0-dev.5",
   "patches": [
     {
       "name": "Allow screenshots",
@@ -1519,7 +1519,7 @@
               "version": "2026.24.0",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 32,
+              "minSdk": null,
               "description": null
             }
           ]
@@ -4442,7 +4442,7 @@
               "version": "2026.24.0",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 32,
+              "minSdk": null,
               "description": null
             }
           ]
@@ -4836,7 +4836,7 @@
               "version": "2026.24.0",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 32,
+              "minSdk": null,
               "description": null
             }
           ]
@@ -6913,7 +6913,7 @@
               "version": "2026.24.0",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 32,
+              "minSdk": null,
               "description": null
             }
           ]
