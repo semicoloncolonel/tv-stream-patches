@@ -11,6 +11,22 @@ import app_updates
 import auto_bump
 
 
+_run = app_updates.subprocess.run
+
+
+def _run_without_gh(command, *args, **kwargs):
+    """Runs the command, except for gh, so that no test reaches the repository on GitHub."""
+    if command[0] == "gh":
+        return mock.Mock(stdout="", stderr="", returncode=0)
+    return _run(command, *args, **kwargs)
+
+
+def setUpModule():
+    patcher = mock.patch.object(app_updates.subprocess, "run", side_effect=_run_without_gh)
+    patcher.start()
+    unittest.addModuleCleanup(patcher.stop)
+
+
 class NewerTest(unittest.TestCase):
     def assertNewer(self, a, b):
         self.assertTrue(app_updates.newer(a, b), f"{a} should be newer than {b}")
@@ -249,7 +265,7 @@ class TvTrackTest(unittest.TestCase):
     def test_shipped_ready_issue_moves_to_testing(self):
         record = {"package": "com.nba", "name": "NBA (Android TV)", "pinned": "1.4.0", "status": "up to date"}
         listed = ('[{"number": 31, "title": "App update: NBA (Android TV) 1.4.0", '
-                  '"labels": [{"name": "app update"}, {"name": "ready to bump"}]}]')
+                  '"labels": [{"name": "type: app update"}, {"name": "status: ready to bump"}]}]')
         calls = []
 
         def gh(*args, stdin=None):
@@ -258,7 +274,7 @@ class TvTrackTest(unittest.TestCase):
 
         with mock.patch.object(app_updates, "gh", side_effect=gh):
             app_updates.sync_issues([record], None, {"com.nba": "1.2.0"})
-        self.assertIn(("issue", "edit", "31", "--add-label", "testing on dev", "--remove-label", "ready to bump"),
+        self.assertIn(("issue", "edit", "31", "--add-label", "status: testing on dev", "--remove-label", "status: ready to bump"),
                       calls)
         self.assertEqual(len([c for c in calls if c[:2] == ("issue", "comment")]), 1)
         self.assertFalse([c for c in calls if c[:2] == ("issue", "close")])
@@ -266,7 +282,7 @@ class TvTrackTest(unittest.TestCase):
     def test_testing_issue_is_left_alone(self):
         record = {"package": "com.nba", "name": "NBA (Android TV)", "pinned": "1.4.0", "status": "up to date"}
         listed = ('[{"number": 31, "title": "App update: NBA (Android TV) 1.4.0", '
-                  '"labels": [{"name": "app update"}, {"name": "testing on dev"}]}]')
+                  '"labels": [{"name": "type: app update"}, {"name": "status: testing on dev"}]}]')
         calls = []
 
         def gh(*args, stdin=None):

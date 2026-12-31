@@ -1,10 +1,10 @@
 title: "idea: "
-labels: ["enhancement"]
+labels: ["type: request"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thank you for the idea. Before you post, please read the [pinned post](https://github.com/semicoloncolonel/tv-stream-patches/discussions/categories/ideas), which lists what is out of scope.
+        Thank you for the idea. Before you post, please read the [pinned post](https://github.com/semicoloncolonel/tv-stream-patches/discussions/137), which lists what is out of scope.
 
         If someone has already posted your idea, upvote it with the arrow on the first post instead of starting a new one. Votes on one post are how I see what people want most. A comment that says only "+1" does not count as a vote.
 

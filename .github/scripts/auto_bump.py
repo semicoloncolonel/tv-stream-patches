@@ -28,7 +28,7 @@ follows any dev pre-release published by hand.
     python3 .github/scripts/auto_bump.py app-updates --comment <commit sha> [--release <tag>]
 
 The workflow waits for the Release run. When it succeeds, each bumped app's
-issue is labeled "testing on dev" and gets a comment that links the
+issue is labeled "status: testing on dev" and gets a comment that links the
 pre-release and asks people to report how it works. The update check closes
 the issue once a main release targets the version.
 """
@@ -41,9 +41,9 @@ import subprocess
 from pathlib import Path
 
 TITLE_PREFIX = "App update: "
-ISSUE_LABEL = "app update"
-READY_LABEL = "ready to bump"
-TESTING_LABEL = "testing on dev"
+ISSUE_LABEL = "type: app update"
+READY_LABEL = "status: ready to bump"
+TESTING_LABEL = "status: testing on dev"
 DEV_TARGET_IMPORT = "import semicoloncolonel.mobilestream.patches.shared.misc.devTarget"
 
 
@@ -194,7 +194,7 @@ def bump(report, repo):
 
 def comment(report, sha, release=None):
     """Comments on each bumped app's issue. With the tag of the dev pre-release
-    that includes the bump, the issue is labeled "testing on dev" and asks for
+    that includes the bump, the issue is labeled "status: testing on dev" and asks for
     reports. It stays open until a main release targets the version."""
     bumped = json.loads((report / "bumped.json").read_text())
     repo = os.environ.get("GITHUB_REPOSITORY", "")
