@@ -36,7 +36,7 @@ from xml.etree import ElementTree
 
 FEED_URL = "https://morphe-patches.software/requests.xml"
 ISSUE_TITLE = "Community requests for supported apps"
-ISSUE_LABEL = "enhancement"
+ISSUE_LABEL = "type: request"
 
 # The visible table is rendered fresh every run from this block, which is the
 # authoritative machine state. A JSON blob in an HTML comment survives a
