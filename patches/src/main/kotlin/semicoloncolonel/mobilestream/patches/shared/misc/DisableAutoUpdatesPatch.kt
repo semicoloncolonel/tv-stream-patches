@@ -34,6 +34,8 @@ import semicoloncolonel.mobilestream.patches.tubi.shared.Constants as Tubi
 import semicoloncolonel.mobilestream.patches.mlb.shared.Constants as Mlb
 import semicoloncolonel.mobilestream.patches.newsnation.shared.Constants as NewsNation
 import semicoloncolonel.mobilestream.patches.justwatch.shared.Constants as JustWatch
+import semicoloncolonel.mobilestream.patches.fawesome.shared.Constants as Fawesome
+import semicoloncolonel.mobilestream.patches.xumo.shared.Constants as XumoPlay
 
 // There is no manifest switch for Play Store auto-updates: the Store pushes an
 // update whenever its listed versionCode is higher than the installed one. So
@@ -83,6 +85,8 @@ val disableAutoUpdatesPatch = resourcePatch(
         FoxLocal.COMPATIBILITY,
         FoxNews.COMPATIBILITY,
         AmcPlus.COMPATIBILITY,
+        Fawesome.COMPATIBILITY,
+        XumoPlay.COMPATIBILITY,
     )
 
     // Refuses an AMC+ base.apk without its native libraries, as every AMC+
