@@ -1,3 +1,10 @@
+# [1.4.0-dev.6](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.4.0-dev.5...v1.4.0-dev.6) (2026-12-31)
+
+
+### Features
+
+* **Paramount+:** Add Android TV patches ([684b8f4](https://github.com/semicoloncolonel/tv-stream-patches/commit/684b8f459141c4eceeb1b5191c890e2756d54851))
+
 # [1.4.0-dev.5](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.4.0-dev.4...v1.4.0-dev.5) (2026-12-31)
 
 

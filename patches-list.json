@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.4.0-dev.5",
+  "version": "1.4.0-dev.6",
   "patches": [
     {
       "name": "Allow screenshots",
@@ -1850,6 +1850,38 @@
       "options": []
     },
     {
+      "name": "Block analytics & tracking (experimental)",
+      "description": "Stops the app's analytics, ad measurement, and marketing services. Not yet tested on a device.",
+      "default": false,
+      "category": "Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.cbs.ott",
+          "name": "Paramount+",
+          "description": "The Android TV app from Google Play, not the phone app or the Fire TV app.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0064FF",
+          "signatures": null,
+          "formFactor": "TV",
+          "targets": [
+            {
+              "version": "17.6.0",
+              "versionCodes": {
+                "ARM64_V8A": 520001075,
+                "ARMEABI_V7A": 520001075,
+                "X86_64": 520001075,
+                "X86": 520001075
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Disable MGM+ AI",
       "description": "Turns off the MGM+ AI chat assistant, its prompts, and the AI-picks rows.",
       "default": false,
@@ -2188,6 +2220,29 @@
               "version": "17.3.0",
               "versionCodes": null,
               "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.cbs.ott",
+          "name": "Paramount+",
+          "description": "The Android TV app from Google Play, not the phone app or the Fire TV app.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0064FF",
+          "signatures": null,
+          "formFactor": "TV",
+          "targets": [
+            {
+              "version": "17.6.0",
+              "versionCodes": {
+                "ARM64_V8A": 520001075,
+                "ARMEABI_V7A": 520001075,
+                "X86_64": 520001075,
+                "X86": 520001075
+              },
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             }
@@ -3550,6 +3605,48 @@
         }
       ],
       "options": []
+    },
+    {
+      "name": "Force highest quality (experimental)",
+      "description": "Plays the highest quality your device and plan allow, instead of lowering it to match the measured connection speed. Leave it off if videos buffer. Not yet tested on a device.",
+      "default": false,
+      "category": "Playback",
+      "compatiblePackages": [
+        {
+          "packageName": "com.cbs.ott",
+          "name": "Paramount+",
+          "description": "The Android TV app from Google Play, not the phone app or the Fire TV app.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0064FF",
+          "signatures": null,
+          "formFactor": "TV",
+          "targets": [
+            {
+              "version": "17.6.0",
+              "versionCodes": {
+                "ARM64_V8A": 520001075,
+                "ARMEABI_V7A": 520001075,
+                "X86_64": 520001075,
+                "X86": 520001075
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "serverLimits",
+          "title": "Remove the server's limits",
+          "description": "Experimental. Removes the resolution and bitrate limits that Paramount+ sets for each device model, so titles can play above 1080p where your plan and screen allow.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        }
+      ]
     },
     {
       "name": "GmsCore support",
@@ -5142,6 +5239,38 @@
                 "X86": 1081
               },
               "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide upgrade prompts (experimental)",
+      "description": "Hides the plan-upgrade pop-up Paramount+ shows on the home screen at launch. Not yet tested on a device.",
+      "default": true,
+      "category": "Interface",
+      "compatiblePackages": [
+        {
+          "packageName": "com.cbs.ott",
+          "name": "Paramount+",
+          "description": "The Android TV app from Google Play, not the phone app or the Fire TV app.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0064FF",
+          "signatures": null,
+          "formFactor": "TV",
+          "targets": [
+            {
+              "version": "17.6.0",
+              "versionCodes": {
+                "ARM64_V8A": 520001075,
+                "ARMEABI_V7A": 520001075,
+                "X86_64": 520001075,
+                "X86": 520001075
+              },
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             }
@@ -7298,6 +7427,38 @@
       "options": []
     },
     {
+      "name": "Skip ads (experimental)",
+      "description": "Removes the ads before, during, and on the pause screen of on-demand videos. In live sports, replaces the ads that Google inserts with a slate. Not yet tested on a device.",
+      "default": true,
+      "category": "Ads",
+      "compatiblePackages": [
+        {
+          "packageName": "com.cbs.ott",
+          "name": "Paramount+",
+          "description": "The Android TV app from Google Play, not the phone app or the Fire TV app.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0064FF",
+          "signatures": null,
+          "formFactor": "TV",
+          "targets": [
+            {
+              "version": "17.6.0",
+              "versionCodes": {
+                "ARM64_V8A": 520001075,
+                "ARMEABI_V7A": 520001075,
+                "X86_64": 520001075,
+                "X86": 520001075
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Skip launch video",
       "description": "Opens the app without the branded intro animation.",
       "default": true,
@@ -7352,6 +7513,38 @@
                 "X86": 1797547030
               },
               "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Skip launch video",
+      "description": "Opens the app with the static logo instead of the branded intro video.",
+      "default": true,
+      "category": "Playback",
+      "compatiblePackages": [
+        {
+          "packageName": "com.cbs.ott",
+          "name": "Paramount+",
+          "description": "The Android TV app from Google Play, not the phone app or the Fire TV app.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0064FF",
+          "signatures": null,
+          "formFactor": "TV",
+          "targets": [
+            {
+              "version": "17.6.0",
+              "versionCodes": {
+                "ARM64_V8A": 520001075,
+                "ARMEABI_V7A": 520001075,
+                "X86_64": 520001075,
+                "X86": 520001075
+              },
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             }
