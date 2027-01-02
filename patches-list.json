@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.4.0-dev.7",
+  "version": "1.4.0-dev.8",
   "patches": [
     {
       "name": "Allow screenshots",
@@ -1519,6 +1519,30 @@
               "version": "2026.24.0",
               "versionCodes": null,
               "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "2026.24.1",
+              "versionCodes": {
+                "ARM64_V8A": 971050679,
+                "ARMEABI_V7A": 971050679,
+                "X86_64": 971050679,
+                "X86": 971050679
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "2027.0.0",
+              "versionCodes": {
+                "ARM64_V8A": 971050689,
+                "ARMEABI_V7A": 971050689,
+                "X86_64": 971050689,
+                "X86": 971050689
+              },
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             }
@@ -4706,6 +4730,30 @@
               "isExperimental": false,
               "minSdk": null,
               "description": null
+            },
+            {
+              "version": "2026.24.1",
+              "versionCodes": {
+                "ARM64_V8A": 971050679,
+                "ARMEABI_V7A": 971050679,
+                "X86_64": 971050679,
+                "X86": 971050679
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "2027.0.0",
+              "versionCodes": {
+                "ARM64_V8A": 971050689,
+                "ARMEABI_V7A": 971050689,
+                "X86_64": 971050689,
+                "X86": 971050689
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
             }
           ]
         },
@@ -5098,6 +5146,30 @@
               "version": "2026.24.0",
               "versionCodes": null,
               "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "2026.24.1",
+              "versionCodes": {
+                "ARM64_V8A": 971050679,
+                "ARMEABI_V7A": 971050679,
+                "X86_64": 971050679,
+                "X86": 971050679
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "2027.0.0",
+              "versionCodes": {
+                "ARM64_V8A": 971050689,
+                "ARMEABI_V7A": 971050689,
+                "X86_64": 971050689,
+                "X86": 971050689
+              },
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             }
@@ -7239,6 +7311,30 @@
               "version": "2026.24.0",
               "versionCodes": null,
               "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "2026.24.1",
+              "versionCodes": {
+                "ARM64_V8A": 971050679,
+                "ARMEABI_V7A": 971050679,
+                "X86_64": 971050679,
+                "X86": 971050679
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "2027.0.0",
+              "versionCodes": {
+                "ARM64_V8A": 971050689,
+                "ARMEABI_V7A": 971050689,
+                "X86_64": 971050689,
+                "X86": 971050689
+              },
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             }
