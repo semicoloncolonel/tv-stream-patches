@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.4.0-dev.8",
+  "version": "1.4.0-dev.9",
   "patches": [
     {
       "name": "Allow screenshots",
@@ -1899,6 +1899,18 @@
               "isExperimental": true,
               "minSdk": null,
               "description": null
+            },
+            {
+              "version": "21.7",
+              "versionCodes": {
+                "ARM64_V8A": 213,
+                "ARMEABI_V7A": 213,
+                "X86_64": 213,
+                "X86": 213
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
             }
           ]
         }
@@ -3363,6 +3375,18 @@
                 "ARMEABI_V7A": 189,
                 "X86_64": 189,
                 "X86": 189
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "21.7",
+              "versionCodes": {
+                "ARM64_V8A": 213,
+                "ARMEABI_V7A": 213,
+                "X86_64": 213,
+                "X86": 213
               },
               "isExperimental": true,
               "minSdk": null,
@@ -5426,6 +5450,18 @@
                 "ARMEABI_V7A": 189,
                 "X86_64": 189,
                 "X86": 189
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "21.7",
+              "versionCodes": {
+                "ARM64_V8A": 213,
+                "ARMEABI_V7A": 213,
+                "X86_64": 213,
+                "X86": 213
               },
               "isExperimental": true,
               "minSdk": null,
@@ -7741,6 +7777,18 @@
                 "ARMEABI_V7A": 189,
                 "X86_64": 189,
                 "X86": 189
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "21.7",
+              "versionCodes": {
+                "ARM64_V8A": 213,
+                "ARMEABI_V7A": 213,
+                "X86_64": 213,
+                "X86": 213
               },
               "isExperimental": true,
               "minSdk": null,
