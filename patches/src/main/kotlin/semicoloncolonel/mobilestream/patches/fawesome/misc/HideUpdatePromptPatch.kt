@@ -14,6 +14,9 @@ import semicoloncolonel.mobilestream.patches.fawesome.shared.Constants
 // shows "New version Available" before it opens. The app's side of that
 // comparison is now the highest possible number, so no update is ever due. The
 // method's other work, which reads settings and opens the app, still runs.
+//
+// In 21.7 (213) the comparison is in the splash screen's view model, whose
+// names are changed by R8. It takes the server's version code and message.
 
 internal object CheckCurrentAppVersionFingerprint : Fingerprint(
     definingClass = "Lcom/future/moviesByFawesomeAndroidTV/SplashActivity;",
@@ -21,6 +24,16 @@ internal object CheckCurrentAppVersionFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf(),
     strings = listOf("versioncode_androidtv_googletv"),
+)
+
+internal object CheckServerVersionFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("I", "Ljava/lang/String;"),
+    strings = listOf("message"),
+    custom = { method, classDef ->
+        classDef.type.startsWith("Lcom/future/moviesByFawesomeAndroidTV/ui/splash/") &&
+            method.implementation?.instructions?.any { it.opcode == Opcode.IF_LE } == true
+    },
 )
 
 @Suppress("unused")
@@ -32,7 +45,7 @@ val hideUpdatePromptPatch = bytecodePatch(
     compatibleWith(Constants.COMPATIBILITY)
 
     execute {
-        val method = CheckCurrentAppVersionFingerprint.method
+        val method = CheckCurrentAppVersionFingerprint.methodOrNull ?: CheckServerVersionFingerprint.method
         val instructions = method.implementation!!.instructions.toList()
         // The method's only "server version <= app version" comparison.
         val compare = instructions.indices.singleOrNull { instructions[it].opcode == Opcode.IF_LE }
