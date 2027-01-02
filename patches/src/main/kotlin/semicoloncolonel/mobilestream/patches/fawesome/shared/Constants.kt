@@ -14,7 +14,10 @@ object Constants {
         description = "The Android TV build of Fawesome, not the phone build.",
         apkFileType = ApkFileType.APKM,
         appIconColor = 0x000000,
-        targets = listOf(devTarget("19.7", versionCode = 189)),
+        targets = listOf(
+            devTarget("19.7", versionCode = 189),
+            devTarget("21.7", versionCode = 213),
+        ),
         formFactor = FormFactor.TV,
     )
 }

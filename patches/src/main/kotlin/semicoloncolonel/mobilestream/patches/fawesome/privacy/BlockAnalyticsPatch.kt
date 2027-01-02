@@ -5,7 +5,7 @@ import semicoloncolonel.mobilestream.patches.fawesome.shared.Constants
 import semicoloncolonel.mobilestream.patches.shared.privacy.analyticsKillSwitchesPatch
 import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackers
 
-// Fawesome for Android TV 19.7 sends to Firebase Analytics and to its own usage
+// Fawesome for Android TV 19.7 and 21.7 sends to Firebase Analytics and to its own usage
 // log (log.ifood.tv), which records each title you open and each button you
 // press. It keeps OkHttp's public names, so both shared layers apply.
 //
