@@ -1,3 +1,10 @@
+# [1.4.0-dev.8](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.4.0-dev.7...v1.4.0-dev.8) (2027-01-02)
+
+
+### Bug Fixes
+
+* **Plex:** Support Plex 2026.24.1 and 2027.0.0 ([ea12bb9](https://github.com/semicoloncolonel/tv-stream-patches/commit/ea12bb91a6b2d1c63d799ce28b8416e00cd818e7))
+
 # [1.4.0-dev.7](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.4.0-dev.6...v1.4.0-dev.7) (2026-12-31)
 
 
