@@ -1,8 +1,8 @@
 {
-  "created_at": "2027-01-02T00:08:13",
-  "description": "# [1.4.0-dev.8](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.4.0-dev.7...v1.4.0-dev.8) (2027-01-02)\n\n\n### Bug Fixes\n\n* **Plex:** Support Plex 2026.24.1 and 2027.0.0 ([ea12bb9](https://github.com/semicoloncolonel/tv-stream-patches/commit/ea12bb91a6b2d1c63d799ce28b8416e00cd818e7))",
-  "download_url": "https://github.com/semicoloncolonel/tv-stream-patches/releases/download/v1.4.0-dev.8/patches-1.4.0-dev.8.mpp",
+  "created_at": "2027-01-02T01:09:10",
+  "description": "# [1.4.0-dev.9](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.4.0-dev.8...v1.4.0-dev.9) (2027-01-02)\n\n\n### Bug Fixes\n\n* **Fawesome:** Support Fawesome 21.7 ([76a146c](https://github.com/semicoloncolonel/tv-stream-patches/commit/76a146c2f50deb04b2aac7e03064e5206c9c371e))",
+  "download_url": "https://github.com/semicoloncolonel/tv-stream-patches/releases/download/v1.4.0-dev.9/patches-1.4.0-dev.9.mpp",
   "signature_download_url": "",
-  "version": "1.4.0-dev.8",
+  "version": "1.4.0-dev.9",
   "public_key": "6sNE7CnUmEbvfVcaYklfOzJuN60m4+HH2LKlqlxhSN0="
 }

@@ -1,3 +1,10 @@
+# [1.4.0-dev.9](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.4.0-dev.8...v1.4.0-dev.9) (2027-01-02)
+
+
+### Bug Fixes
+
+* **Fawesome:** Support Fawesome 21.7 ([76a146c](https://github.com/semicoloncolonel/tv-stream-patches/commit/76a146c2f50deb04b2aac7e03064e5206c9c371e))
+
 # [1.4.0-dev.8](https://github.com/semicoloncolonel/tv-stream-patches/compare/v1.4.0-dev.7...v1.4.0-dev.8) (2027-01-02)
 
 
