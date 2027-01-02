@@ -505,6 +505,32 @@ class IsTvBuildTest(unittest.TestCase):
         self.assertTrue(self.badging(
             "launchable-activity: name='a.Main'\nleanback-launchable-activity: name='a.TvMain'\n"))
 
+    ALIAS = """      E: activity (line=170)
+        A: http://schemas.android.com/apk/res/android:name(0x01010003)="tv.plex.app.MainActivity"
+      E: activity-alias (line=549)
+        A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.plexapp.android.MainActivityDefault"
+        A: http://schemas.android.com/apk/res/android:enabled(0x0101000e)=%s
+          E: intent-filter (line=555)
+            E: category (line=557)
+              A: http://schemas.android.com/apk/res/android:name(0x01010003)="android.intent.category.LEANBACK_LAUNCHER"
+      E: service (line=600)
+        A: http://schemas.android.com/apk/res/android:enabled(0x0101000e)=true
+"""
+
+    def test_enabled_launcher_alias_is_a_tv_build(self):
+        self.assertTrue(self.badging(self.ALIAS % "true"))
+
+    def test_disabled_launcher_alias_is_a_phone_build(self):
+        self.assertFalse(self.badging(self.ALIAS % "false"))
+
+    def test_resource_enabled_launcher_alias_is_a_phone_build(self):
+        self.assertFalse(self.badging(self.ALIAS % "@0x7f050005"))
+
+    def test_report_lists_a_build_that_was_not_used(self):
+        report = app_updates.render([{"name": "Plex (Android TV)", "pinned": "2026.24.0", "latest": "2026.24.0",
+                                      "status": "TV build not found", "phone_build": "2026.24.1"}])
+        self.assertIn("Google Play serves `2026.24.1` to an Android TV", report)
+
 
 class EveryAppIsTvTest(unittest.TestCase):
     """In this repository every app is an Android TV app, so it is checked only as one."""
