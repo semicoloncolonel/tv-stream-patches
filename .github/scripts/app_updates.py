@@ -470,7 +470,26 @@ def is_tv_build(apk, aapt2):
         if base is None:
             return None
         badging = run([aapt2, "dump", "badging", str(base)]).stdout
-        return "leanback-launchable-activity:" in badging
+        if "leanback-launchable-activity:" in badging:
+            return True
+        return has_tv_launcher_alias(
+            run([aapt2, "dump", "xmltree", "--file", "AndroidManifest.xml", str(base)]).stdout)
+
+
+def has_tv_launcher_alias(manifest):
+    """True when an enabled <activity-alias> in an aapt2 manifest dump has an
+    Android TV launcher entry. aapt2's badging lists launcher entries of
+    <activity> elements only. Plex moved its entry to one alias per app icon,
+    with only the default icon's alias enabled, so every new version looked
+    like a phone build. An alias enabled by a resource is not counted, because
+    its value can differ between phones and TVs."""
+    for block in re.split(r"(?=^ *E: (?:activity|activity-alias|service|receiver|provider) )", manifest, flags=re.M):
+        if not re.match(r" *E: activity-alias ", block):
+            continue
+        enabled = re.search(r":enabled\([^)]*\)=(\S+)", block)
+        if (not enabled or enabled.group(1) == "true") and "android.intent.category.LEANBACK_LAUNCHER" in block:
+            return True
+    return False
 
 
 # ── Patching ────────────────────────────────────────────────────────────────
@@ -731,6 +750,12 @@ def render(results):
         lines.append(f"| {r['name']} | `{r['pinned']}` | `{r['latest']}`{build} | {summary_cell(r)} | {flag} |")
     if len(lines) == 4:
         lines.append("| Every app is up to date. | | | | |")
+    # A newer version that Google Play served the TV profile but that was not
+    # recognized as a TV build. Listed, so a wrong answer does not go unnoticed.
+    for r in results:
+        if r.get("phone_build"):
+            lines += ["", f"{r['name']}: Google Play serves `{r['phone_build']}` to an Android TV, but it has no "
+                          f"Android TV launcher entry, so it was not used. Targeted: `{r['pinned']}`."]
     missing = [r["name"] for r in results if r["status"] == "not on APKPure"]
     if missing:
         lines += ["", "Not on APKPure: " + ", ".join(missing) + "."]
